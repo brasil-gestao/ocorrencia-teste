@@ -165,7 +165,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 <div class="barra-acao" id="barra" hidden><div class="dentro" id="barraDentro"></div></div>
 
 
-<script>window.TESTE_DIAG=8;window.CONFIG_DEMO={"versao_lista": "2026-12-23.1", "contratos": [{"id": "SVV", "nome": "Shopping Vila Velha"}], "turnos": [{"id": "T07", "nome": "Dia 7h às 19h", "contrato": "SVV", "checklists": "todos", "inicio": "07:00", "prazo": "09:00"}, {"id": "T10", "nome": "Dia 10h às 22h", "contrato": "SVV", "checklists": "todos", "inicio": "10:00", "prazo": "11:00"}, {"id": "T19", "nome": "Noite 19h às 7h", "contrato": "SVV", "checklists": "todos", "inicio": "19:00", "prazo": "21:00"}], "funcionarios": [{"matricula": "900001", "nome": "Ana Exemplo", "contrato": "SVV", "h": "90333aa737a737d1ae3036565c45b082c04f58db2c85501816ac11abc2e66cb3"}, {"matricula": "900002", "nome": "Bruno Exemplo", "contrato": "SVV", "h": "db487d3d1f1cdf6e358df17b14d084cdcd76148cc1a8f9cc7d2d75298305fddd"}, {"matricula": "900003", "nome": "Carla Exemplo", "contrato": "SVV", "h": "98dc2384ea15d668cfd72842ed2499e520d03908a6b67765144370159c8d6944"}, {"matricula": "900004", "nome": "Diego Exemplo", "contrato": "SVV", "h": "e89ebe9114d96ee942429377dc6e1fcf4c4a3802eadbabf97eba5f8cca3d6f34"}, {"matricula": "900005", "nome": "Elisa Exemplo", "contrato": "SVV", "h": "9955cafb50e853a4e298e5bee61b6cbc733d16910eacd6186246e066bb56f634"}, {"matricula": "900006", "nome": "Fábio Exemplo", "contrato": "SVV", "h": "8b816b10dd747cc4fdb775b45f15d6972c1a39301d7dae68b7084e11a2fb3e87"}, {"matricula": "900007", "nome": "Gisele Exemplo", "contrato": "SVV", "h": "f876dcc6a1c92b240522b4735c6d31f79bd6785f48a31f1ccd83ae17cdede2ca"}, {"matricula": "900008", "nome": "Hugo Exemplo", "contrato": "SVV", "h": "f10ab8d6fae69e307a7fffea61966f4b9422725ba50e9596a7b79edf0fac409a"}], "checklists": [{"id": "KIT_DEMO", "nome": "Kit de exemplo", "contrato": "SVV"}], "campos": [], "escala": [], "itens": [{"id": "KD1", "checklist": "KIT_DEMO", "nome": "Lanterna", "bloco": "Geral", "tipo": "status", "opcoes": "", "texto_se": ""}]}</script>
+<script>window.TESTE_DIAG=9;window.CONFIG_DEMO={"versao_lista": "2026-12-23.1", "contratos": [{"id": "SVV", "nome": "Shopping Vila Velha"}], "turnos": [{"id": "T07", "nome": "Dia 7h às 19h", "contrato": "SVV", "checklists": "todos", "inicio": "07:00", "prazo": "09:00"}, {"id": "T10", "nome": "Dia 10h às 22h", "contrato": "SVV", "checklists": "todos", "inicio": "10:00", "prazo": "11:00"}, {"id": "T19", "nome": "Noite 19h às 7h", "contrato": "SVV", "checklists": "todos", "inicio": "19:00", "prazo": "21:00"}], "funcionarios": [{"matricula": "900001", "nome": "Ana Exemplo", "contrato": "SVV", "h": "90333aa737a737d1ae3036565c45b082c04f58db2c85501816ac11abc2e66cb3"}, {"matricula": "900002", "nome": "Bruno Exemplo", "contrato": "SVV", "h": "db487d3d1f1cdf6e358df17b14d084cdcd76148cc1a8f9cc7d2d75298305fddd"}, {"matricula": "900003", "nome": "Carla Exemplo", "contrato": "SVV", "h": "98dc2384ea15d668cfd72842ed2499e520d03908a6b67765144370159c8d6944"}, {"matricula": "900004", "nome": "Diego Exemplo", "contrato": "SVV", "h": "e89ebe9114d96ee942429377dc6e1fcf4c4a3802eadbabf97eba5f8cca3d6f34"}, {"matricula": "900005", "nome": "Elisa Exemplo", "contrato": "SVV", "h": "9955cafb50e853a4e298e5bee61b6cbc733d16910eacd6186246e066bb56f634"}, {"matricula": "900006", "nome": "Fábio Exemplo", "contrato": "SVV", "h": "8b816b10dd747cc4fdb775b45f15d6972c1a39301d7dae68b7084e11a2fb3e87"}, {"matricula": "900007", "nome": "Gisele Exemplo", "contrato": "SVV", "h": "f876dcc6a1c92b240522b4735c6d31f79bd6785f48a31f1ccd83ae17cdede2ca"}, {"matricula": "900008", "nome": "Hugo Exemplo", "contrato": "SVV", "h": "f10ab8d6fae69e307a7fffea61966f4b9422725ba50e9596a7b79edf0fac409a"}], "checklists": [{"id": "KIT_DEMO", "nome": "Kit de exemplo", "contrato": "SVV"}], "campos": [], "escala": [], "itens": [{"id": "KD1", "checklist": "KIT_DEMO", "nome": "Lanterna", "bloco": "Geral", "tipo": "status", "opcoes": "", "texto_se": ""}]}</script>
 <script>
 /* Figura do corpo: desenho montado a partir de react-native-body-highlighter 3.2.0
    (MIT License, Copyright (c) 2022 ELABBASSI Hicham), com rosto, costas e divisões próprios.
@@ -193,8 +193,8 @@ const abrirBanco = () => new Promise(ok => { try { const q = indexedDB.open("tes
 const op1 = (modo, fn) => new Promise((ok, ruim) => { if (!bd) return ruim(new Error("sem banco"));
   try { const t = bd.transaction("rascunho", modo, modo === "readwrite" ? { durability: "strict" } : undefined), q = fn(t.objectStore("rascunho")); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => ruim(t.error); } catch (e) { ruim(e); } });
 /* Cada mudança é gravada na hora, uma de cada vez, sempre com o estado mais novo */
-let gravando = null, sujo = false;
-function guarda() { if (!E.ini) return; sujo = true; if (!gravando) gravando = (async () => {
+let gravando = null, sujo = false, SALV = 0;
+function guarda() { if (!E.ini || SALV) return; sujo = true; if (!gravando) gravando = (async () => {
   while (sujo) { sujo = false; try { await op1("readwrite", s => s.put(JSON.parse(JSON.stringify(E)), E.teste ? "midia" : "atual")); marcaErro(false); } catch (e) { marcaErro(true); } } gravando = null; })(); return gravando; }
 function marcaErro(v) { bdErro = v; const a = R && R.querySelector("#semguardar"); if (a) a.hidden = !v; }
 
@@ -267,7 +267,7 @@ canvas{width:100%;height:170px;border:2px dashed var(--linha);border-radius:10px
 .cam{position:relative;background:#11151f;border-radius:14px;overflow:hidden}.cam video{width:100%;height:min(52vh,430px);object-fit:cover;display:block}
 .audios .bts{display:flex}.audios span,.lst span{min-width:0;overflow-wrap:anywhere}.recado{position:absolute;left:16px;right:16px;top:calc(98px + env(safe-area-inset-top,0px));z-index:20;background:#1F273F;color:#fff;border:1px solid #5B6B95;border-radius:12px;padding:13px 16px;font-weight:600;text-align:center}
 .disparo:disabled{opacity:.35}</style><div class="fone" id="fone"><header class="topo"><img alt="Brasil Gestão"><button class="cx" id="cx" type="button">Sair</button></header>
-  <div class="faixa"><span><b style="color:#FCE61A">TESTE 8</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
+  <div class="faixa"><span><b style="color:#FCE61A">TESTE 9</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
   <div class="prog" id="prog"><i></i></div>
   <div class="recado" id="recado" role="status" hidden></div>
   <main class="corpo" id="corpo" tabindex="-1"></main>
@@ -394,7 +394,7 @@ function alertas(fc,pas,pad,fr,sat){const f=(r('faixa')||'')[0],id=num('vidade')
   if(sat!=null){if(sat<94)s(0,'SpO₂');else if(sat<=96)s(0,'SpO₂','y')}return o.join('')}
 
 /* ---- Desenho das telas ---- */
-const MAXN={vidade:3,idadeanos:2,vcont:11,hospt:11,testt:11,vmat:11,reccpf:11,testc:11,tmat:6};
+const MAXN={vidade:3,idadeanos:2,vcont:11,hospt:11,testt:11,vmat:11,reccpf:11,testc:11,tmat:6,regmat:6};
 const campo=(k,l,tp)=>{const id='c_'+k;return '<label class="c" for="'+id+'">'+l+(Array.isArray(tp)?'<select id="'+id+'" data-k="'+k+'"><option value="">Escolha…</option>'+tp.map(o=>'<option'+(r(k)===o?' selected':'')+'>'+o+'</option>').join('')+'</select>':'<input id="'+id+'" data-k="'+k+'" autocomplete="off" '+(tp==='date'||tp==='time'?'type="'+tp+'"':tp?'inputmode="'+tp+'" data-num="1" maxlength="'+(MAXN[k]||6)+'"':'')+' value="'+esc(r(k))+'">')+'</label>'};
 const area=(k,l)=>'<label class="c" for="c_'+k+'">'+l+'<textarea id="c_'+k+'" data-k="'+k+'" placeholder="Escreva ou grave aqui embaixo">'+esc(r(k))+'</textarea></label>';
 const ops=(k,l,o={})=>'<div class="ops '+(o.d?'d':'')+(o.junto?' junto':'')+'">'+l.map(x=>{const[a,b]=x.split('|');return '<button type="button" class="op '+(o.rm===a?'r':'')+'" data-o="'+k+'" data-v="'+esc(a)+'" aria-pressed="'+(r(k)===a)+'">'+esc(a)+(b?(o.junto?' · '+b:'<small>'+b+'</small>'):'')+'</button>'}).join('')+'</div>';
@@ -404,8 +404,8 @@ const tempo=s=>z(s/60|0)+':'+z(s%60);
 /* Uma gravação longa é guardada em pedaços (campo gr igual); na tela aparece como uma só */
 const grupos=f=>{const o=[];E.grav.filter(f).forEach(g=>{const k=g.gr||g.a,x=o.find(y=>y.k===k);if(x)x.s+=g.s;else o.push({k,s:g.s,q:g.q,geral:g.geral})});return o};
 const linAud=(f,rot)=>grupos(f).map(g=>'<div><span>'+rot(g)+'<b data-tp="'+g.k+'" style="font-variant-numeric:tabular-nums">'+tempo(g.s)+'</b></span><span class="bts"><button type="button" data-ou="'+g.k+'">Ouvir</button><button type="button" data-ax="'+g.k+'">Apagar</button></span></div>').join('');
-const midia=()=>(E.grav.length?'<div class="audios">'+linAud(()=>true,g=>(g.geral?'Áudio geral · começou em: ':'')+esc(g.q)+' · ')+'</div>':'')+(E.fotos.length?'<div class="fotos">'+E.fotos.map((f,i)=>'<figure><img alt="Foto da ocorrência, '+f.h+'" src="'+url(f.a)+'">'+f.h.slice(0,5)+'<br>'+esc(f.q)+'</figure>').join('')+'</div>':'');
-const assCard=(A,pre)=>'<div class="assc"><img alt="Assinatura" src="'+url(A.a)+'">'+(A.r?'<button type="button" data-amp="'+pre+'" aria-label="Ampliar a foto de quem assinou"><img alt="Rosto de quem assinou" src="'+url(A.r)+'"></button>':'')+'</div><p style="font-size:15px">Data e hora: <b>'+A.h+'</b><br>Localização: <b>'+(A.g?A.g.lat.toFixed(5)+', '+A.g.lon.toFixed(5)+' (± '+A.g.prec+' m)':esc(A.gm||'procurando…'))+'</b>'+(A.sf?'<br>Foto do rosto: <b>não autorizada por quem assinou</b>':'')+'</p>';
+const midia=(so=[])=>(E.grav.some(g=>!so.includes(g))?'<div class="audios">'+linAud(g=>!so.includes(g),g=>(g.geral?'Áudio geral · começou em: ':'')+esc(g.q)+' · ')+'</div>':'')+(E.fotos.length?'<div class="fotos">'+E.fotos.map((f,i)=>'<figure><img alt="Foto da ocorrência, '+f.h+'" src="'+url(f.a)+'">'+f.h.slice(0,5)+'<br>'+esc(f.q)+'</figure>').join('')+'</div>':'');
+const assCard=(A,pre)=>'<div class="assc"><img alt="Assinatura" src="'+url(A.a)+'">'+(A.r?'<button type="button" data-amp="'+pre+'" aria-label="Ampliar a foto de quem assinou"><img alt="Rosto de quem assinou" src="'+url(A.r)+'"></button>':'')+'</div><p style="font-size:15px">Data e hora: <b>'+A.h+'</b><br>Localização: <b>'+(A.g?A.g.lat.toFixed(5)+', '+A.g.lon.toFixed(5)+' (± '+A.g.prec+' m)':(A.gm?'não foi possível coletar ('+esc(A.gm)+')':'procurando…'))+'</b>'+(A.sf?'<br>Foto do rosto: <b>não autorizada por quem assinou</b>':'')+'</p>';
 const SEM=['fim','aviso','ass','rts','hor','recusa','conta','sv','tr','aci','campos','dest','choques'];
 /* Escrever e gravar andam juntos: só aparecem quando há o que descrever (ex.: Alterado). Só escolha = sem descrição. */
 const descreve=p=>{if(p.k==='tseg')return 1;if(E.teste)return 0;const e=p.ext&&p.ext[r(p.id)];if(SEM.includes(p.k))return 0;if(p.k==='txt')return 1;if(p.k==='op')return p.livre?2:e&&!e[2]?1:0;if(p.k==='pm')return r('pmsel')==='Com prescrição'?2:0;if(p.k==='multi')return (r('equip')||[]).includes('Outros')?1:0;if(p.k==='dcap')return 0;return 2};
@@ -462,9 +462,10 @@ function corpo(p){const k=p.k,e=p.ext&&p.ext[r(p.id)],e2=p.ext2&&p.ext2[r(p.id)]
   if(k==='tbar')h+=ok(p)?'<div class="audios">'+linAud(g=>g.id===p.id&&g.geral,()=>'✔ Áudio · ')+'</div>':'';
   if(k==='tenv')h+=(MODO_DEMO?'<div class="demo">Página de teste: use a matrícula 900001 e a senha 246810. O envio é simulado, nada sai do celular.</div>':'')+'<div class="bloco">'+campo('tmat','Sua matrícula','numeric')+'<p class="sub" id="tnome" role="status"></p><label class="c" for="tpin">Senha pessoal<input id="tpin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" data-num="1"></label></div><div class="erro" id="terr" role="alert" hidden></div>';
   if(k==='tfim')h+='<div class="bom">✔ Este celular está pronto. A ficha de ocorrência foi liberada.</div><div class="bloco"><div class="lst">'+E.env.itens.map(x=>'<div><span>'+esc(x[0])+(x[2]?'<br><small class="sub">'+esc(x[2])+'</small>':'')+'</span><span class="tag '+(x[1]?'v':'')+'">'+(x[1]?'OK':'Atenção')+'</span></div>').join('')+'</div></div><p class="sub">'+esc(E.env.nome)+' · '+esc(E.env.h)+(MODO_DEMO?' · envio simulado':'')+'</p>';
-  if(k==='fim'){const L=passos().filter(x=>x.k!=='fim'),f=L.filter(x=>!ok(x));
-    h+=f.length?'<div class="bloco"><h2>'+f.length+(f.length>1?' itens sem resposta':' item sem resposta')+'</h2><p class="sub">Toque para completar. Também dá para deixar assim: ficam marcados como "pulado".</p><div class="lst">'+f.map(x=>'<button type="button" data-ir="'+x.id+'"><span>'+esc(x.q)+'</span><span class="tag">'+(E.P[x.id]?'Pulado':'Em branco')+'</span></button>').join('')+'</div></div>':'<div class="bom">✔ Todos os itens respondidos.</div>';
-    h+=(midia()?'<div class="bloco"><h2>Áudios e fotos</h2>'+midia()+'</div>':'')+'<button type="button" class="btn lin" data-a="verficha">Ver a ficha completa</button><div class="demo">Matrícula, senha, declaração e envio entram na etapa 3. A ficha continua guardada neste celular.</div>'}
+  if(k==='fim'){const L=passos().filter(x=>x.k!=='fim'),f=L.filter(x=>!ok(x)),so=soltos().grav,ns=new Set(so.map(g=>g.gr||g.a)).size;
+    h+=f.length?'<div class="bloco"><h2>'+f.length+(f.length>1?' itens sem resposta':' item sem resposta')+'</h2><p class="sub">Toque para completar. Também dá para salvar assim: ficam marcados como "pulado".</p><div class="lst">'+f.map(x=>'<button type="button" data-ir="'+x.id+'"><span>'+esc(x.q)+'</span><span class="tag">'+(E.P[x.id]?'Pulado':'Em branco')+'</span></button>').join('')+'</div></div>':'<div class="bom">✔ Todos os itens respondidos.</div>';
+    h+='<div class="bloco"><h2>Áudios e fotos</h2>'+(midia(so)||'<p class="sub">Nenhum áudio ou foto nesta ocorrência.</p>')+(ns?'<p class="sub">'+(ns>1?ns+' áudios de perguntas que saíram da ficha serão descartados ao salvar.':'1 áudio de uma pergunta que saiu da ficha será descartado ao salvar.')+'</p>':'')+'</div><button type="button" class="btn lin" data-a="verficha">Ver a ficha completa</button>';
+    h+='<div class="bloco"><h2>Quem está registrando</h2>'+(MODO_DEMO?'<div class="demo">Página de teste: matrícula 900001 e senha 246810.</div>':'')+campo('regmat','Matrícula','numeric')+'<p class="sub" id="rnome" role="status"></p><label class="c" for="pin">Senha pessoal<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" data-num="1" value="'+PIN+'"></label><p class="sub">É a mesma senha de 6 números do checklist.</p><label for="decl" style="display:flex;gap:10px;font-size:16px"><input type="checkbox" id="decl" style="width:26px;height:26px;flex:none"'+(DECL?' checked':'')+'><span>Declaro que as informações desta ocorrência são verdadeiras.</span></label></div><div class="erro" id="ferro" role="alert" hidden></div><p class="sub">Com sinal, a ficha é enviada logo depois de salvar. Daí em diante, as correções são feitas no site.</p>'}
   return h}
 function resp(p){const v=x=>x==null||x===''?'– – – –':x,e=(p.ext&&p.ext[r(p.id)])||(p.ext2&&p.ext2[r(p.id)]),k=p.k;let s='';
   if(k==='op')s=v(p.junto?(p.ops.find(o=>o[0]===r(p.id))||'').replace('|',' · '):r(p.id))+(e&&t(e[0])?' · '+t(e[0]):'');else if(k==='txt'||k==='conta')s=v(t(p.id));else if(k==='choques')s='Aplicados: '+(num('choq')||0)+' · Não indicados: '+(num('nchoq')||0);else if(k==='multi')s=v((r('equip')||[]).filter(Boolean).join(', '))+(t('equipout')?' · '+t('equipout'):'');
@@ -478,16 +479,17 @@ function resp(p){const v=x=>x==null||x===''?'– – – –':x,e=(p.ext&&p.ext[
   else if(k==='hor')s=v([...HORS.map((x,i)=>E.H[i]&&x+': '+E.H[i]),t('ambkm')&&'KM '+t('ambkm')].filter(Boolean).join('\n'));else if(k==='aviso')s=r(p.id)?'Orientação lida':v('');
   if(t('obs_'+p.id))s=(s==='– – – –'?'':s+'\n')+t('obs_'+p.id);if(audio(p.id)&&descreve(p))s=(s==='– – – –'?'':s+'\n')+'Respondido por áudio';const nf=E.fotos.filter(f=>f.id===p.id).length;if(nf)s=(s==='– – – –'?'':s+'\n')+nf+(nf>1?' fotos':' foto');return s}
 function relato(){let n='';return '<div class="rel">'+passos().filter(p=>p.k!=='fim').map(p=>(p.n!==n?(n=p.n,'<h3>'+p.n+'</h3>'):'')+(p.k==='dcap'&&E.les.length?'<section><div class="dois" style="border:0">'+mapa('F',1)+mapa('C',1)+'</div>'+E.les.map((l,i)=>lesao(l,i)).join('')+'</section>':'<div><span>'+esc(p.q)+'</span><b>'+esc(resp(p))+'</b></div>')).join('')+'</div>'}
-function vivos(p){if(p.k==='tenv'){const f=funcTeste();$('#tnome').textContent=f?f.nome:t('tmat').length===6?'Matrícula não encontrada neste contrato.':''}if(p.k==='sv')$('#svt').hidden=!ok(p);if(p.k==='sv')$('#al').innerHTML=alertas(num('fc'),num('pas'),num('pad'),num('fr'),null);
+function vivos(p){const nm=k=>{const f=quemE(k);return f?f.nome:t(k).length===6?'Matrícula não encontrada neste contrato.':''};if(p.k==='tenv')$('#tnome').textContent=nm('tmat');if(p.k==='fim')$('#rnome').textContent=nm('regmat');if(p.k==='sv')$('#svt').hidden=!ok(p);if(p.k==='sv')$('#al').innerHTML=alertas(num('fc'),num('pas'),num('pad'),num('fr'),null);
   if(p.k==='tr')for(let i=0;i<(r('trn')||1);i++){const a=x=>num('tr'+i+'_'+x),ic=a('fc')&&a('pas')?Math.round(100*a('fc')/a('pas'))/100:null,b=$('#ic'+i),RK={A:4,V:3,P:2,U:1},n=RK[r('tr'+i+'_avpu')],o=i?RK[r('tr'+(i-1)+'_avpu')]:0;
     b.textContent=ic==null?'—':ic.toFixed(2).replace('.',',');b.className='ic '+(ic==null?'':ic>=.9?'vm':ic>=.8?'am':'vd');
     $('#al'+i).innerHTML=a('fc')==null?'':alertas(a('fc'),a('pas'),a('pad'),a('fr'),a('sat'))+(n&&o&&n!==o?'<span class="'+(n>o?'v':'')+'">'+(n>o?'▲':'▼')+' AVPU</span>':'')}}
 function pe(p){const o=ok(p),tt=(a,x,n)=>'<button type="button" class="btn pri '+(n?'nao':'')+'" data-a="'+a+'">'+x+'</button>';if(E.teste){$('#barra').innerHTML=p.k==='tfim'?tt('tsai','Concluir'):'<button type="button" class="btn lin v" data-a="volta" aria-label="Voltar">‹</button>'+(p.k==='tenv'?tt('tenvia','Enviar teste'):tt('prox',p.k==='tini'?'Começar':'Próximo',!o));return}
-  $('#barra').innerHTML=p.k==='fim'?'<button type="button" class="btn lin v" data-a="volta" aria-label="Voltar">‹</button><button type="button" class="btn pri" disabled style="opacity:.45">Salvar · etapa 3</button>':'<button type="button" class="btn lin v" data-a="volta" aria-label="Voltar">‹</button>'+(o||p.k==='aviso'?'':'<button type="button" class="btn lin" data-a="pula">Pular</button>')+'<button type="button" class="btn pri '+(o||p.k==='aviso'?'':'nao')+'" data-a="prox">'+(E.rev?'Voltar à conferência':p.k==='aviso'?'Entendi, continuar':'Próximo')+'</button>'}
+  $('#barra').innerHTML=p.k==='fim'?'<button type="button" class="btn lin v" data-a="volta" aria-label="Voltar">‹</button><button type="button" class="btn pri" data-a="salva">Salvar ocorrência</button>':'<button type="button" class="btn lin v" data-a="volta" aria-label="Voltar">‹</button>'+(o||p.k==='aviso'?'':'<button type="button" class="btn lin" data-a="pula">Pular</button>')+'<button type="button" class="btn pri '+(o||p.k==='aviso'?'':'nao')+'" data-a="prox">'+(E.rev?'Voltar à conferência':p.k==='aviso'?'Entendi, continuar':'Próximo')+'</button>'}
 function desenha(topo){const c=$('#corpo'),oc=E.tela==='ficha',y=c.scrollTop;let p=null;
   ['#ferr','#prog','#fx2'].forEach(s=>$(s).hidden=!oc);$('#barra').hidden=!oc;
   $('#cx').hidden=!oc||!!E.env;R.querySelectorAll('#ferr button').forEach(b=>b.hidden=!!E.teste&&b.dataset.f!=='gravar');$('#ferr').style.gridTemplateColumns=E.teste?'1fr':'';
-  if(!oc){$('#fx1').textContent='Nova ocorrência';c.innerHTML='<button type="button" class="voltar" data-a="inicio">‹ Voltar ao início</button><h1>Tipo de ocorrência</h1><div class="ops"><button type="button" class="op" data-a="comeca" style="min-height:96px;font-size:23px">Emergência médica<small>Abre o guia de atendimento</small></button><button type="button" class="op" disabled style="min-height:96px;font-size:23px">Incêndio<small>Ficha ainda não feita</small></button></div><p class="sub">Ao tocar, o app já marca a hora do acionamento. Dá para corrigir depois.</p>'}
+  if(E.tela==='salvo'){const s=E.salvo;$('#fx1').textContent='Ocorrência salva';c.innerHTML='<div class="bom">✔ Ocorrência salva no celular. Ela será enviada sozinha quando houver sinal.</div><div class="bloco"><div class="lst">'+s.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div></div><div class="bloco"><h2>Falta fechar no site</h2><p>No site, confira os áudios transcritos, assine e feche a ficha. Sem isso não dá para passar o plantão.</p></div>'+(MODO_DEMO?'<div class="demo">Página de teste: nada foi enviado. A fila de envio entra na próxima parte.</div>':'')+'<button type="button" class="btn pri" data-a="inicio">Voltar ao início</button>'}
+  else if(!oc){$('#fx1').textContent='Nova ocorrência';c.innerHTML='<button type="button" class="voltar" data-a="inicio">‹ Voltar ao início</button><h1>Tipo de ocorrência</h1><div class="ops"><button type="button" class="op" data-a="comeca" style="min-height:96px;font-size:23px">Emergência médica<small>Abre o guia de atendimento</small></button><button type="button" class="op" disabled style="min-height:96px;font-size:23px">Incêndio<small>Ficha ainda não feita</small></button></div><p class="sub">Ao tocar, o app já marca a hora do acionamento. Dá para corrigir depois.</p>'}
   else{const L=passos();let i=L.findIndex(x=>x.id===E.id);if(i<0){i=L.findIndex(x=>!ok(x));if(i<0)i=0;E.id=L[i].id}p=L[i];
     $('#fx1').textContent=(pcr()&&p.sec===FORA?'PCR · ':'')+p.sec;$('#prog i').style.width=Math.round(100*(i+1)/L.length)+'%';
     $('#ferr [data-f=hor] span').textContent='Horários '+Object.values(E.H).filter(Boolean).length+'/6';$('#ferr [data-f=foto] span').textContent='Foto'+(E.fotos.length?' ('+E.fotos.length+')':'');
@@ -503,6 +505,7 @@ function abre(q){paraCam();folha=q;const f=document.createElement('div');f.class
   if(q==='ficha')f.innerHTML='<div role="dialog" aria-label="Ficha completa" class="cheia"><div class="cabf"><h1>Ficha completa</h1><button type="button" class="btn secu mini" data-a="fecha">Fechar ficha</button></div>'+relato()+'<button type="button" class="btn secu" data-a="fecha">Fechar ficha</button></div>';
   if(q.startsWith('amp:'))f.innerHTML='<div role="dialog" aria-label="Foto ampliada"><h1>Foto de quem assinou</h1><img alt="Rosto de quem assinou" style="width:100%;border-radius:12px" src="'+url(E.ass[q.slice(4)].r)+'">'+x+'</div>';
   if(q==='cam'){const p=passos().find(y=>y.id===E.id);f.innerHTML='<div role="dialog" aria-label="Câmera"><h1>'+(FO==='ass'?'Foto do rosto de quem assina':'Foto: '+esc(p.q))+'</h1><div class="cam"><video id="vid" playsinline muted autoplay></video></div><div class="erro" id="cerr" role="alert" hidden></div>'+(FO==='ass'?'<p id="conta" role="status" style="text-align:center;font-weight:700;font-size:20px">Abrindo a câmera…</p><button type="button" class="btn secu" data-a="fecha">Cancelar</button>':'<button type="button" class="disparo" data-a="bate" aria-label="Bater foto" disabled></button><div class="g2"><button type="button" class="btn lin" data-a="vira">Virar câmera</button><button type="button" class="btn secu" data-a="fecha">Cancelar</button></div>')+'</div>'}
+  if(q==='salvar'){const n=passos().filter(y=>y.k!=='fim'&&!ok(y)).length;f.innerHTML='<div role="dialog" aria-label="Salvar com itens sem resposta"><h1>Salvar com '+n+(n>1?' itens':' item')+' sem resposta?</h1><p>'+(n>1?'Eles vão':'Ele vai')+' como "pulado" e '+(n>1?'poderão ser completados':'poderá ser completado')+' no site.</p><button type="button" class="btn secu" data-a="fecha">Voltar e completar</button><button type="button" class="btn pri" data-a="salvasim">Salvar assim mesmo</button></div>'}
   if(q==='recusa')f.innerHTML='<div role="dialog" aria-label="Termo de recusa"><h1>Abrir o termo de recusa?</h1><p>A ficha de atendimento sai da tela e só o termo de recusa será preenchido. Dá para voltar.</p><button type="button" class="btn perigo" data-a="recusasim">Abrir o termo</button>'+x+'</div>';
   $('#folha')?.remove();$('#fone').append(f);f.querySelector('button:not(:disabled)').focus();pintaRec();if(q==='cam')abreCam()}
 const fecha=()=>{paraCam();folha='';$('#folha')?.remove()};
@@ -517,7 +520,7 @@ const A={async cancelales(){await recFim();if(!LD)return;if(!E.les.some(l=>l.u==
     const f=(p.cs||[]).find(c=>!t(c[0]));if(f){m('Falta preencher: '+f[1]+'.');return}if(!CV||!CV.usou){m('Assine no quadro antes de validar.');return}if(p.modo==='sem'&&!SF){m('Neste teste, toque primeiro no botão vermelho e depois em Validar.');return}
     await recFim();AI=await CV.imagem();LOC=onde();if(SF){fechaAss(p,null);return}FO='ass';LADO='user';abre('cam')},
   maisequip(){E.R.equip=[...(r('equip')?.length?r('equip'):['']),''];desenha();[...R.querySelectorAll('[data-qq]')].pop().focus()},
-  maisbomb(){E.R.bomb=[...(r('bomb')?.length?r('bomb'):['']),''];desenha();[...R.querySelectorAll('[data-bb]')].pop().focus()},verficha(){abre('ficha')},tenvia(){enviaTeste()},tsai(){sair()}};
+  maisbomb(){E.R.bomb=[...(r('bomb')?.length?r('bomb'):['']),''];desenha();[...R.querySelectorAll('[data-bb]')].pop().focus()},verficha(){abre('ficha')},tenvia(){enviaTeste()},salva(){salvaFicha()},salvasim(){fecha();gravaFicha()},tsai(){sair()}};
 R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const m=e.target.closest('[data-mapa]');if(m)tocou(m,e,e.target.closest('[data-reg]'));else if(e.target.id==='folha')folha==='les'?A.cancelales():fecha();return}const d=b.dataset;
   if(b.id==='cx'){sair();return}
   /* gravando a resposta e tocou em Próximo ou numa etapa: guarda o áudio primeiro, depois segue */
@@ -538,7 +541,7 @@ R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const m
   if(d.qx){E.R.equip.splice(d.qx,1);if(!E.R.equip.includes('Outros'))delete E.R.equipout;desenha();semDescricao(passos().find(y=>y.id===E.id));return}
   if(d.bx){E.R.bomb.splice(d.bx,1);desenha();return}
   if(d.mais){E.R[d.mais]=(r(d.mais)||1)+1;desenha()}});
-const mexeu=e=>{const x=e.target,d=x.dataset;if(d.bb){const B=r('bomb')||[''];B[d.bb]=x.value;E.R.bomb=B;desenha();return}if(d.qq){const Q=r('equip')?.length?r('equip'):[''];Q[d.qq]=x.value;E.R.equip=Q;if(!Q.includes('Outros'))delete E.R.equipout;delete E.P[E.id];desenha();semDescricao(passos().find(y=>y.id===E.id));if(x.value==='Outros')$('#c_equipout')?.focus();return}if(LD&&x.id==='ltx'){LD.tx=x.value;return}if(LD&&x.id==='ltp'){if(LD.tp!==x.value){LD.tp=x.value;abre('les');$('#ltx')?.focus({preventScroll:true})}return}if(d.num&&/\D/.test(x.value))x.value=x.value.replace(/\D/g,'');if(d.k){E.R[d.k]=x.value;const m=/^tr(\d+)_fc$/.exec(d.k);if(m&&x.value&&!t('tr'+m[1]+'_h')){E.R['tr'+m[1]+'_h']=hm();$('#c_tr'+m[1]+'_h').value=hm()}
+const mexeu=e=>{const x=e.target,d=x.dataset;if(d.bb){const B=r('bomb')||[''];B[d.bb]=x.value;E.R.bomb=B;desenha();return}if(d.qq){const Q=r('equip')?.length?r('equip'):[''];Q[d.qq]=x.value;E.R.equip=Q;if(!Q.includes('Outros'))delete E.R.equipout;delete E.P[E.id];desenha();semDescricao(passos().find(y=>y.id===E.id));if(x.value==='Outros')$('#c_equipout')?.focus();return}if(LD&&x.id==='ltx'){LD.tx=x.value;return}if(LD&&x.id==='ltp'){if(LD.tp!==x.value){LD.tp=x.value;abre('les');$('#ltx')?.focus({preventScroll:true})}return}if(d.num&&/\D/.test(x.value))x.value=x.value.replace(/\D/g,'');if(x.id==='pin'){PIN=x.value;return}if(x.id==='decl'){DECL=x.checked;return}if(d.k){E.R[d.k]=x.value;const m=/^tr(\d+)_fc$/.exec(d.k);if(m&&x.value&&!t('tr'+m[1]+'_h')){E.R['tr'+m[1]+'_h']=hm();$('#c_tr'+m[1]+'_h').value=hm()}
     const p=passos().find(y=>y.id===E.id);if(d.re||x.tagName==='SELECT'&&['vtipo','despsel'].includes(d.k)){desenha();return}if(p){pe(p);vivos(p)}guarda()}
   if(d.h!=null){E.H[d.h]=x.value;guarda();if(E.tela==='ficha')pe(passos().find(y=>y.id===E.id))}};
 R.addEventListener('input',mexeu);R.addEventListener('change',e=>{if(e.target.id==='c_pas'||e.target.id==='c_fr'){if(E.id==='rts')desenha()}});
@@ -642,7 +645,7 @@ async function bate(){const v=$('#vid'),bt=$('.disparo');if(!v||!v.videoWidth||(
     if(FO==='ass')await fechaAss(p,b);
     else{E.fotos.push({a:await guardaArq('foto',b),id:p.id,q:p.q,h:hms()});fecha();desenha();[...R.querySelectorAll('.fotos')].pop()?.scrollIntoView({block:'nearest'})}
   }catch(e){fecha();desenha();recado('A foto NÃO foi guardada: falta espaço no celular.',6000)}}
-const onde=()=>new Promise(ok=>{if(!navigator.geolocation)return ok({erro:'não disponível neste celular'});navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude,prec:Math.round(p.coords.accuracy)}),e=>ok({erro:e.code===1?'não autorizada no celular':'não encontrada (sem sinal de GPS)'}),{enableHighAccuracy:true,timeout:20000,maximumAge:60000})});
+const onde=()=>new Promise(ok=>{if(!navigator.geolocation)return ok({erro:'não disponível neste celular'});navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude,prec:Math.round(p.coords.accuracy)}),e=>ok({erro:e.code===1?'não autorizada no celular':'sem sinal de GPS'}),{enableHighAccuracy:true,timeout:20000,maximumAge:60000})});
 let CV=null,SF=false;
 function pintaSF(){const b=$('#semfoto');if(!b)return;b.setAttribute('aria-pressed',SF);const p=passos().find(x=>x.id===E.id)||{};b.style.display=p.modo==='foto'?'none':'';$('#avass').textContent=SF?'O app registra data, hora e localização. Sem foto.':'Ao validar, o app tira a foto do rosto de quem assina e registra data, hora e localização.'}
 /* Fecha a assinatura. rosto = imagem, ou null quando a pessoa não quis a foto */
@@ -653,24 +656,78 @@ function assinatura(){const c=$('#cv');CV=null;SF=false;pintaSF();if(!c)return;c
   const pt=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]};
   c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e))};c.onpointermove=e=>{if(d){CV.usou=1;x.lineTo(...pt(e));x.stroke()}};c.onpointerup=c.onpointercancel=()=>{d=0}}
 
+/* ===== Matrícula e senha: a mesma do checklist. Confere no próprio celular, então funciona sem sinal ===== */
+let PIN='',DECL=false;   // só na memória: a senha nunca é guardada
+const quemE=k=>((CFG&&CFG.funcionarios)||[]).find(f=>f.contrato===E.contrato&&String(f.matricula)===t(k));
+async function confereSenha(k,pin,limpa){let f=quemE(k)||{};const h=await sha256(f.matricula+':'+pin);if(!MODO_DEMO&&h!==f.h&&await atualizarLista())f=quemE(k)||{};
+  if(!f.h)throw {txt:'Você ainda não criou o seu acesso. Volte ao início e toque em "Criar meu acesso".'};
+  if(h!==f.h){limpa();throw {txt:'Senha não confere. Digite de novo.'}}return f}
+
+/* ===== Conferir e salvar (etapa 3B) ===== */
+function semLocal(F){Object.values(F.ass).forEach(q=>{if(!q.g&&!q.gm)q.gm='sem resposta do celular'})}
+/* O que ficou de perguntas que saíram da ficha (ex.: mudou a prioridade): resposta por áudio e assinatura não vão.
+   Foto e áudio geral vão sempre: são registro da ocorrência, não resposta. */
+function soltos(){const L=passos(),ids=new Set(L.map(p=>p.id)),les=new Set(ids.has('dcap')?E.les.map(l=>l.u):[]),pre=new Set(L.map(p=>p.pre));
+  return {grav:E.grav.filter(g=>!g.geral&&(g.les?!les.has(g.les):!ids.has(g.id))),ass:Object.keys(E.ass).filter(x=>!pre.has(x))}}
+/* Dados no formato combinado com o site (Caixa, bastão nº 8). Só entram perguntas que estão na ficha. */
+const HCH=['acionamento','chegada_local','saida_local','chegada_hospital','retorno_base','chegada_base'];
+function montaDados(f){const L=passos().filter(p=>p.k!=='fim'),ids=new Set(L.map(p=>p.id)),C={},tem=ids.has('dcap'),les=tem?E.les:[];
+  const poe=k=>{const v=r(k);if(Array.isArray(v)?v.filter(Boolean).length:v!=null&&String(v).trim()!=='')C[k]=Array.isArray(v)?v.filter(Boolean):typeof v==='string'?v.trim():v},n=k=>{const v=num(k);if(v!=null&&!isNaN(v))C[k]=v};
+  L.forEach(p=>{const k=p.k,v=r(p.id),e=p.ext&&p.ext[v],e2=p.ext2&&p.ext2[v];
+    if(k==='op'){poe(p.id);if(e)poe(e[0]);if(e2)poe(e2[0])}else if(k==='txt'||k==='aviso')poe(p.id);else if(k==='conta')n(p.id);
+    else if(k==='choques'){if(r('choqok')){C.choq=num('choq')||0;C.nchoq=num('nchoq')||0;poe('choqh');poe('nchoqh')}}
+    else if(k==='multi'){poe('equip');if((r('equip')||[]).includes('Outros'))poe('equipout')}
+    else if(k==='sv')['pas','pad','fr','fc'].forEach(n);
+    else if(k==='rts'){const x=rts();if(x.g!=null)C.gcs=x.g;if(x.tot!=null)C.rts=x.tot;['pas','fr'].forEach(n)}
+    else if(k==='pm'){poe('pmsel');if(r('pmsel')==='Com prescrição'){C.pm=[];for(let i=0;i<(r('pmn')||1);i++){const m={med:t('pm'+i+'_med'),dose:t('pm'+i+'_dose'),via:t('pm'+i+'_via')};if(m.med||m.dose||m.via)C.pm.push(m)}poe('obs_pm')}}
+    else if(k==='dcap'){if(!les.length)poe('reav')}
+    else if(k==='campos')p.cs.forEach(c=>poe(c[0]));else if(k==='dest'){const d='dest'+p.i;poe(d);if(t(d)==='Outros')poe(d+'o');poe(d+'f');poe(d+'e')}
+    else if(k==='recusa')['recnome','reccpf'].forEach(poe);else if(k==='ass')(p.cs||[]).forEach(c=>poe(c[0]));else if(k==='hor')n('ambkm')});
+  const tr=[];if(ids.has('tr'))for(let i=0;i<(r('trn')||1);i++){const m={hora:t('tr'+i+'_h')};['fc','pas','pad','fr','sat'].forEach(x=>{const v=num('tr'+i+'_'+x);if(v!=null)m[x]=v});if(r('tr'+i+'_avpu'))m.avpu=r('tr'+i+'_avpu');if(Object.keys(m).length>1)tr.push(m)}
+  const so=soltos(),nl=u=>les.findIndex(l=>l.u===u)+1,arq=[],hh={};
+  E.grav.filter(g=>!so.grav.includes(g)).forEach(g=>arq.push({id_app:g.a,tipo:'audio',ref:g.geral?'geral':g.les?'lesao:'+nl(g.les):g.id,hora:g.h,duracao_s:g.s}));
+  E.fotos.forEach(x=>arq.push({id_app:x.a,tipo:'foto',ref:ids.has(x.id)?x.id:'geral',hora:x.h}));
+  const as={};Object.entries(E.ass).filter(([k])=>!so.ass.includes(k)).forEach(([k,q])=>{arq.push({id_app:q.a,tipo:'assinatura',ref:'assin:'+k,hora:q.hs});if(q.r)arq.push({id_app:q.r,tipo:'rosto',ref:'assin:'+k,hora:q.hs});
+    as[k]={hora:q.hs,sem_foto:!q.r,local:q.g?{lat:q.g.lat,lon:q.g.lon,precisao_m:q.g.prec}:null};if(!q.g)as[k].local_motivo='Não foi possível coletar: '+(q.gm||'sem resposta do celular')});
+  HCH.forEach((x,i)=>{if(E.H[i])hh[x]=E.H[i]});
+  const pr=E.recusa?'':({'5.1':'5.1 · Parada cardiorrespiratória','5.2':'5.2 · Emergência clínica','5.3':'5.3 · Trauma'})[prior()]||'';if(pr)C.prior=pr;
+  return {id_app:E.id_app,registrado_matricula:String(f.matricula),registrado_em:new Date().toISOString(),versao_app:VERSAO_APP,contrato:E.contrato,tipo:'Emergência médica',vitima:E.recusa?t('recnome'):t('vnome'),tipo_vitima:E.recusa?'':r('vtipo')||'',
+    prioridade:pr,classe:E.recusa?'Recusa':pr.startsWith('5.3')?'Trauma':pr?'Clínica':'',recusa:!!E.recusa,
+    comum:{data:t('data'),hora:E.H[0]||'',forma:r('forma')||'',quem:t('quem'),ref:[t('ref1'),t('ref2'),t('ref3')],bombeiros:(r('bomb')||[]).filter(Boolean),cod_despacho:r('despsel')==='Sim'?t('desp'):''},
+    campos:C,lesoes:les.map((l,i)=>({n:i+1,tipo:l.tp,parte:l.reg,vista:l.v==='F'?'frente':'costas',x:+(l.x/358).toFixed(4),y:+(l.y/794).toFixed(4),descricao:l.tx||''})),transporte:tr,horarios:hh,pulados:L.filter(p=>!ok(p)).map(p=>p.id),assinaturas:as,arquivos:arq}}
+let FS=null;
+const erroFim=x=>{const e=$('#ferro');if(e){e.textContent=x;e.hidden=false;e.scrollIntoView({block:'center'})}else recado(x,6000)};
+async function salvaFicha(){if(SALV)return;await recFim();if(E.id!=='fim')return;const e=$('#ferro');if(e)e.hidden=true;
+  if(!t('data')||!E.H[0]){E.rev=1;E.id='aci';aviso='Preencha a data e a hora do acionamento. Sem elas a ficha não pode ser salva.';desenha(1);return}
+  if(!quemE('regmat')){erroFim('Digite a sua matrícula de 6 números.');return}if(PIN.length!==6){erroFim('Digite a sua senha de 6 números.');return}if(!DECL){erroFim('Marque a declaração para salvar.');return}
+  try{FS=await confereSenha('regmat',PIN,()=>{PIN='';$('#pin').value=''})}catch(x){erroFim(x&&x.txt||'Não foi possível conferir a senha. Tente de novo.');return}
+  if(passos().some(p=>p.k!=='fim'&&!ok(p)))abre('salvar');else gravaFicha()}
+/* Rascunho e fila mudam juntos, numa gravação só: ou a ficha entra na fila, ou continua como rascunho */
+async function gravaFicha(){if(SALV||!FS)return;const f=FS,F=E;SALV=1;if(gravando)await gravando;
+  try{semLocal(F);const dados=montaDados(f),so=soltos(),fora=[...so.grav.map(g=>g.a),...so.ass.flatMap(k=>[F.ass[k].a,F.ass[k].r])].filter(Boolean);
+    const G=JSON.parse(JSON.stringify(F));G.grav=F.grav.filter(g=>!so.grav.includes(g));so.ass.forEach(k=>delete G.ass[k]);G.tela='ficha';G.id='fim';G.rev=0;
+    await new Promise((ok,ruim)=>{const x=bd.transaction(['fila','rascunho'],'readwrite',{durability:'strict'});x.objectStore('fila').put({id:G.id_app,criado_em:dados.registrado_em,situacao:'aguardando',matricula:dados.registrado_matricula,nome:f.nome,ficha:G,dados});x.objectStore('rascunho').delete('atual');x.oncomplete=ok;x.onerror=x.onabort=()=>ruim(x.error)});
+    calaAudio();for(const y of fora)await apagaArq(y);usados(G).forEach(y=>{if(LINK[y]){URL.revokeObjectURL(LINK[y]);delete LINK[y]}});
+    const q=x=>dados.arquivos.filter(y=>y.tipo===x).length,na=new Set(G.grav.map(g=>g.gr||g.a)).size;
+    PIN='';DECL=false;FS=null;SALV=0;E=novo();E.tela='salvo';E.salvo=[['Registrada por',f.nome],['Salva em',new Date().toLocaleString('pt-BR').slice(0,17)],['Acionamento',dados.comum.data.split('-').reverse().join('/')+' '+dados.comum.hora],['Áudios',na],['Fotos',q('foto')],['Assinaturas',q('assinatura')],['Itens pulados',dados.pulados.length]];desenha(1)}
+  catch(x){SALV=0;if(E===F&&!caixa.hidden){desenha();erroFim('A ficha NÃO foi salva. Ela continua neste celular como rascunho. Verifique o espaço do celular e tente de novo.')}}}
+
 /* ===== Envio do teste de mídia ===== */
-const funcTeste=()=>((CFG&&CFG.funcionarios)||[]).find(f=>f.contrato===E.contrato&&String(f.matricula)===t('tmat'));
+
 const leArq=a=>op2('readonly',s=>s.get(a));
 let ENVT=0;
 async function enviaTeste(){if(ENVT)return;const m=x=>{const e=$('#terr');if(e){e.textContent=x;e.hidden=false;e.scrollIntoView({block:'nearest'})}},pin=$('#tpin').value;
   const f0=passos().find(p=>!ok(p)&&p.k!=='tenv');if(f0){E.id=f0.id;aviso=f0.falta;desenha(1);return}
-  let f=funcTeste();if(!f){m('Digite a sua matrícula de 6 números.');return}if(pin.length!==6){m('Digite a sua senha de 6 números.');return}
+  let f=quemE('tmat');if(!f){m('Digite a sua matrícula de 6 números.');return}if(pin.length!==6){m('Digite a sua senha de 6 números.');return}
   if(!navigator.onLine){m('Sem internet agora. O teste está guardado neste celular: volte aqui e envie quando tiver sinal.');return}
   ENVT=1;const b=$('[data-a=tenvia]'),pt=x=>{if(b)b.textContent=x};b.disabled=true;$('#terr').hidden=true;
-  try{pt('Conferindo a senha…');const hp=await sha256(f.matricula+':'+pin);if(!MODO_DEMO&&hp!==f.h&&await atualizarLista())f=funcTeste()||{};
-    if(!f.h)throw {txt:'Você ainda não criou o seu acesso. Volte ao início e toque em "Criar meu acesso".'};
-    if(hp!==f.h){const c=$('#tpin');if(c)c.value='';throw {txt:'Senha não confere. Digite de novo.'}}
+  try{pt('Conferindo a senha…');f=await confereSenha('tmat',pin,()=>{const c=$('#tpin');if(c)c.value=''});
     const A1=E.ass.t1,A2=E.ass.t2,s=k=>E.grav.filter(k).reduce((n,g)=>n+g.s,0);
     /* a localização pode ainda estar sendo procurada */
     for(let i=0;i<20&&!(A2.g||A2.gm);i++){pt('Esperando a localização…');await new Promise(k=>setTimeout(k,500))}
     const L=usados();for(let i=0;i<L.length;i++){pt('Enviando '+(i+1)+' de '+L.length+'…');const q=await leArq(L[i]);if(!q||!q.dados||!q.dados.byteLength)throw {txt:'Um arquivo do teste não foi encontrado neste celular. Volte e refaça a foto, a assinatura ou o áudio.'};await mandaArqTeste(q)}
     const g=A2.g||A1.g;
-    const itens=[['Foto com a câmera de trás',1],['Assinatura com foto do rosto',1],['Assinatura sem foto do rosto',1],['Áudio segurando o botão',1,s(x=>!x.geral)+' s'],['Áudio com dois toques',1,s(x=>x.geral)+' s'],['Localização',g?1:0,g?'precisão de '+g.prec+' m':(A2.gm||A1.gm||'sem resposta do celular')],['Matrícula e senha',1]];
+    const itens=[['Foto com a câmera de trás',1],['Assinatura com foto do rosto',1],['Assinatura sem foto do rosto',1],['Áudio segurando o botão',1,s(x=>!x.geral)+' s'],['Áudio com dois toques',1,s(x=>x.geral)+' s'],['Localização',g?1:0,g?'precisão de '+g.prec+' m':'não foi possível coletar ('+(A2.gm||A1.gm||'sem resposta do celular')+')'],['Matrícula e senha',1]];
     const env={nome:f.nome,mat:String(f.matricula),h:new Date().toLocaleString('pt-BR'),app:VERSAO_APP,itens};
     await fechaTeste(env);
     MOK={mat:env.mat,em:new Date().toISOString(),app:env.app};await cfgSalvar('midia_ok',MOK);
@@ -687,12 +744,12 @@ let relogio = 0;
 function mostra() { const l = document.getElementById("logo"); if (l) R.querySelector(".topo img").src = l.src;
   if (!caixa.isConnected) document.body.append(caixa); caixa.hidden = false; document.body.style.overflow = "hidden";
   clearInterval(relogio); relogio = setInterval(pinta, 1000); desenha(1); marcaErro(bdErro); }
-async function sair() { if (ENVT) return; await recFim(); calaAudio(); soltaMic(); LD = null; fecha(); clearInterval(relogio); if (gravando) await gravando; if (E.teste) { TE = E.ini ? E : null; E = FG || novo(); FG = null; } caixa.hidden = true; document.body.style.overflow = ""; telaPorta(); }
+async function sair() { if (ENVT || SALV) return; PIN = ''; DECL = false; await recFim(); calaAudio(); soltaMic(); LD = null; fecha(); clearInterval(relogio); if (gravando) await gravando; if (E.teste) { TE = E.ini ? E : null; E = FG || novo(); FG = null; } caixa.hidden = true; document.body.style.overflow = ""; telaPorta(); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { if (REC) diag("a página foi para o fundo"); recFim().then(soltaMic); calaAudio(); guarda(); } });
 return {
   aberta: () => !caixa.hidden,
   emAndamento: () => E.ini || 0,
-  async carregar() { await abrirBanco(); try { const g = await op1("readonly", s => s.get("atual")); if (g && g.v === 1 && g.ini) E = Object.assign(novo(), g); const m = await op1("readonly", s => s.get("midia")); if (m && m.v === 1 && m.ini) TE = Object.assign(novo(), m); } catch (e) {} MOK = await cfgLer("midia_ok"); await carregaArqs(); },
+  async carregar() { await abrirBanco(); try { const g = await op1("readonly", s => s.get("atual")); if (g && g.v === 1 && g.ini) E = Object.assign(novo(), g); const m = await op1("readonly", s => s.get("midia")); if (m && m.v === 1 && m.ini) TE = Object.assign(novo(), m); } catch (e) {} for (const F of [E, TE]) if (F) semLocal(F); MOK = await cfgLer("midia_ok"); await carregaArqs(); },
   testeOk: () => !!MOK,
   testeComecou: () => !!TE,
   testar() { if (E.teste) return; FG = E; if (TE) E = TE; else { E = novo(); E.teste = 1; E.app = VERSAO_APP; E.id_app = "T-" + uid(); E.contrato = S.contrato || ((CFG && CFG.contratos[0]) || {}).id || ""; E.ini = Date.now(); E.tela = "ficha"; E.id = "tini"; } mostra(); },
@@ -1262,7 +1319,7 @@ function telaPorta() {
     el("div", { style: "display:flex;gap:10px;margin-top:12px" }, el("button", { type: "button", class: "btn btn-sec", style: "flex:1", onclick: () => { pergunta.hidden = true; } }, "Não"),
       el("button", { type: "button", class: "btn", style: "flex:1;background:#C62828;color:#fff", onclick: async () => { if (await OC.descartar()) telaPorta(); else pergunta.firstChild.textContent = "Não foi possível apagar. Tente de novo."; } }, "Descartar")));
   const nomeC = (CFG.contratos.find(c => c.id === S.contrato) || {}).nome || "";
-  tela(MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 8. Nada é enviado. Não use dados de vítimas de verdade.") : null,
+  tela(MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 9. Nada é enviado. Não use dados de vítimas de verdade.") : null,
     el("div", { id: "porta" }, el("h1", {}, "O que você vai registrar?"), el("p", { class: "sub" }, nomeC)),
     ini ? el("div", { class: "bloco" }, el("h2", {}, "Ocorrência em andamento"), el("p", { class: "info", style: "margin:0" }, "Começou em " + horaLocal(ini) + ". Está guardada neste celular."),
       el("div", { style: "display:flex;gap:10px" }, el("button", { type: "button", class: "btn", style: "flex:1;background:#15803D;color:#fff", onclick: () => OC.abrir() }, "Continuar"),
@@ -1310,7 +1367,7 @@ function telaInicio() {
     if (!MODO_DEMO && !temSenha(S.matricula)) { erro.replaceChildren("Você ainda não criou o seu acesso. Toque em ", el("strong", {}, "Criar meu acesso"), " e use o código que chegou no seu e-mail."); erro.hidden = false; return; }
     telaEscolha(); } }, "Continuar");
   tela(el("button", { class: "voltar", onclick: telaPorta }, "‹ Voltar ao início"),
-    MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 8. Nada é enviado. Não use dados de vítimas de verdade.") : null,
+    MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 9. Nada é enviado. Não use dados de vítimas de verdade.") : null,
     el("div", {}, el("h1", {}, "Identificação"), el("p", { class: "sub" }, "Escolha o contrato, o seu nome e o turno em que está trabalhando.")),
     el("div", { class: "bloco" },
       el("div", {}, el("label", { class: "rot", for: "contrato" }, "Contrato"), selContrato),
