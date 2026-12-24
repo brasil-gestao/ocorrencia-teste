@@ -375,16 +375,19 @@ const area=(k,l)=>'<label class="c" for="c_'+k+'">'+l+'<textarea id="c_'+k+'" da
 const ops=(k,l,o={})=>'<div class="ops '+(o.d?'d':'')+(o.junto?' junto':'')+'">'+l.map(x=>{const[a,b]=x.split('|');return '<button type="button" class="op '+(o.rm===a?'r':'')+'" data-o="'+k+'" data-v="'+esc(a)+'" aria-pressed="'+(r(k)===a)+'">'+esc(a)+(b?(o.junto?' · '+b:'<small>'+b+'</small>'):'')+'</button>'}).join('')+'</div>';
 const conta=(k,l,mn)=>'<div class="bloco"><h2>'+l+'</h2><div class="passo"><button type="button" data-c="'+k+'" data-n="-1" aria-label="Diminuir">−</button><b>'+(num(k)??mn)+'</b><button type="button" data-c="'+k+'" data-n="1" aria-label="Aumentar">+</button></div>'+(E.R[k+'h']?.length?'<p class="sub">Horários: '+E.R[k+'h'].join(' · ')+'</p>':'')+'</div>';
 const horas=()=>'<div class="lst">'+HORS.map((h,i)=>'<div><span>'+h+'</span>'+(E.H[i]?'<input type="time" aria-label="'+h+'" data-h="'+i+'" value="'+E.H[i]+'" style="width:128px;flex:none">':'<button type="button" class="btn secu mini" data-hm="'+i+'">Marcar agora</button>')+'</div>').join('')+'</div>';
-const tempo=s=>'00:'+z(s),bAud=(g,i)=>'<span class="bts"><button type="button" data-ou="'+g.a+'">Ouvir</button><button type="button" data-ax="'+i+'">Apagar</button></span>';
-const midia=()=>(E.grav.length?'<div class="audios">'+E.grav.map((g,i)=>'<div><span>'+(g.geral?'Áudio geral · começou em: ':'')+esc(g.q)+' · '+tempo(g.s)+'</span>'+bAud(g,i)+'</div>').join('')+'</div>':'')+(E.fotos.length?'<div class="fotos">'+E.fotos.map((f,i)=>'<figure><img alt="Foto da ocorrência, '+f.h+'" src="'+url(f.a)+'">'+f.h.slice(0,5)+'<br>'+esc(f.q)+'</figure>').join('')+'</div>':'');
+const tempo=s=>z(s/60|0)+':'+z(s%60);
+/* Uma gravação longa é guardada em pedaços (campo gr igual); na tela aparece como uma só */
+const grupos=f=>{const o=[];E.grav.filter(f).forEach(g=>{const k=g.gr||g.a,x=o.find(y=>y.k===k);if(x)x.s+=g.s;else o.push({k,s:g.s,q:g.q,geral:g.geral})});return o};
+const linAud=(f,rot)=>grupos(f).map(g=>'<div><span>'+rot(g)+tempo(g.s)+'</span><span class="bts"><button type="button" data-ou="'+g.k+'">Ouvir</button><button type="button" data-ax="'+g.k+'">Apagar</button></span></div>').join('');
+const midia=()=>(E.grav.length?'<div class="audios">'+linAud(()=>true,g=>(g.geral?'Áudio geral · começou em: ':'')+esc(g.q)+' · ')+'</div>':'')+(E.fotos.length?'<div class="fotos">'+E.fotos.map((f,i)=>'<figure><img alt="Foto da ocorrência, '+f.h+'" src="'+url(f.a)+'">'+f.h.slice(0,5)+'<br>'+esc(f.q)+'</figure>').join('')+'</div>':'');
 const assCard=(A,pre)=>'<div class="assc"><img alt="Assinatura" src="'+url(A.a)+'"><button type="button" data-amp="'+pre+'" aria-label="Ampliar a foto de quem assinou"><img alt="Rosto de quem assinou" src="'+url(A.r)+'"></button></div><p style="font-size:15px">Data e hora: <b>'+A.h+'</b><br>Localização: <b>'+(A.g?A.g.lat.toFixed(5)+', '+A.g.lon.toFixed(5)+' (± '+A.g.prec+' m)':esc(A.gm||'procurando…'))+'</b></p>';
 const SEM=['fim','aviso','ass','rts','hor','recusa','conta','sv','tr','aci','campos','dest','choques'];
 /* Escrever e gravar andam juntos: só aparecem quando há o que descrever (ex.: Alterado). Só escolha = sem descrição. */
 const descreve=p=>{const e=p.ext&&p.ext[r(p.id)];if(SEM.includes(p.k))return 0;if(p.k==='txt')return 1;if(p.k==='op')return p.livre?2:e&&!e[2]?1:0;if(p.k==='pm')return r('pmsel')==='Com prescrição'?2:0;if(p.k==='multi')return (r('equip')||[]).includes('Outros')?1:0;if(p.k==='dcap')return 0;return 2};
 const segura=p=>{const q=descreve(p),k='obs_'+p.id;if(!q)return '';
   return (q===1?'':'<label class="c" for="c_'+k+'">Observação da prescrição (opcional)<textarea class="obs" id="c_'+k+'" data-k="'+k+'" placeholder="Escreva ou grave aqui embaixo">'+esc(r(k))+'</textarea></label>')+
-  '<button type="button" class="seg" id="seg"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>'+SEGT+'</span></button>'+
-  (audio(p.id)?'<div class="audios">'+E.grav.map((g,i)=>g.id===p.id&&!g.geral?'<div><span>✔ Áudio · '+tempo(g.s)+'</span>'+bAud(g,i)+'</div>':'').join('')+'</div>':'')};
+  '<button type="button" class="seg" id="seg"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>'+SEGT+'</span></button><div class="erro" id="serr" role="alert" hidden></div>'+
+  (audio(p.id)?'<div class="audios">'+linAud(g=>g.id===p.id&&!g.geral,()=>'✔ Áudio · ')+'</div>':'')};
 const fotosDe=id=>{const l=E.fotos.map((f,i)=>f.id===id?'<figure><img alt="Foto desta pergunta, '+f.h+'" src="'+url(f.a)+'">'+f.h.slice(0,5)+'<button type="button" data-fx="'+i+'">Apagar</button></figure>':'').join('');return l?'<div><h2 style="margin-bottom:8px">Fotos desta pergunta</h2><div class="fotos">'+l+'</div></div>':''};
 /* Corpo: regiões tocáveis. D/E são o lado da vítima. */
 const CORPO=OC_FIG.corpo;
@@ -392,7 +395,7 @@ const mapa=(v,mini)=>{const f=CORPO[v],on=E.les.filter(l=>l.v===v).map(l=>l.reg)
   '<svg viewBox="0 0 358 794" '+(mini?'role="img" aria-label="Corpo, '+(v==='F'?'frente':'costas')+', com as lesões numeradas"':'data-mapa="'+v+'"')+'><image href="'+f.i+'" width="358" height="794"/>'+f.r.map(([n,d],i)=>'<path d="'+d+'" class="'+(on.includes(n)?'on':'')+'"'+(mini?'':' data-reg="'+i+'" role="button" tabindex="0" aria-label="'+n+'"')+'/>').join('')+
   E.les.map((l,i)=>l.v===v?'<g class="pt"><circle cx="'+l.x+'" cy="'+l.y+'" r="13"/><text x="'+l.x+'" y="'+(l.y+(mini?11:6))+'">'+(i+1)+'</text></g>':'').join('')+'</svg></div>'};
 const audL=u=>E.grav.filter(g=>g.les===u);
-const lesao=(l,i,ed)=>'<div class="les"><i>'+(i+1)+'</i><div><b>'+DC[l.tp]+'</b> · '+l.reg+(l.tx?'<p>'+esc(l.tx)+'</p>':'')+audL(l.u).map(g=>'<p>Áudio · '+tempo(g.s)+'</p>').join('')+'</div>'+(ed?'<div class="ac"><button type="button" class="btn lin mini" data-le="'+i+'">Editar</button><button type="button" class="btn lin mini" data-lx="'+i+'">Apagar</button></div>':'')+'</div>';
+const lesao=(l,i,ed)=>'<div class="les"><i>'+(i+1)+'</i><div><b>'+DC[l.tp]+'</b> · '+l.reg+(l.tx?'<p>'+esc(l.tx)+'</p>':'')+grupos(g=>g.les===l.u).map(g=>'<p>Áudio · '+tempo(g.s)+'</p>').join('')+'</div>'+(ed?'<div class="ac"><button type="button" class="btn lin mini" data-le="'+i+'">Editar</button><button type="button" class="btn lin mini" data-lx="'+i+'">Apagar</button></div>':'')+'</div>';
 let LD=null;
 function tocou(svg,e,el){const v=svg.dataset.mapa,f=CORPO[v];let q=el&&el.dataset.reg!=null?el:null,x,y;
   if(e.clientX||e.clientY){if(!q)for(const d of[8,16,24])for(let a=0;a<8&&!q;a++){const n=R.elementFromPoint(e.clientX+d*Math.cos(a*.785),e.clientY+d*Math.sin(a*.785));if(n&&n.dataset&&n.dataset.reg!=null)q=n}
@@ -402,9 +405,9 @@ function tocou(svg,e,el){const v=svg.dataset.mapa,f=CORPO[v];let q=el&&el.datase
   LD={u:'l'+Date.now(),reg:f.r[q.dataset.reg][0],v,x:Math.round(Math.min(344,Math.max(14,x))),y:Math.round(Math.min(780,y)),tp:'',tx:''};abre('les')}
 const folhaLes=()=>{const n=E.les.findIndex(l=>l.u===LD.u),ja=E.les.filter(l=>l.reg===LD.reg&&l.u!==LD.u).length;return '<div role="dialog" aria-label="Lesão"><div><h1>'+LD.reg+'</h1><p class="sub">Lesão nº '+((n<0?E.les.length:n)+1)+(ja?' · já há '+ja+' nesta parte':'')+'</p></div>'+
   '<label class="c" for="ltp">O que você encontrou?<select id="ltp"><option value="">Escolha…</option>'+Object.entries(DC).map(([k,x])=>'<option value="'+k+'"'+(LD.tp===k?' selected':'')+'>'+k+' · '+x+'</option>').join('')+'</select></label>'+
-  (LD.tp?'<label class="c" for="ltx">Descreva a lesão<textarea id="ltx" placeholder="Escreva ou grave aqui embaixo">'+esc(LD.tx)+'</textarea></label><button type="button" class="seg" id="seg"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>'+SEGT+'</span></button><div class="audios">'+E.grav.map((g,i)=>g.les===LD.u?'<div><span>✔ Áudio · '+tempo(g.s)+'</span>'+bAud(g,i)+'</div>':'').join('')+'</div><div class="erro" id="ler" hidden>Escreva ou grave a descrição.</div>':'')+
+  (LD.tp?'<label class="c" for="ltx">Descreva a lesão<textarea id="ltx" placeholder="Escreva ou grave aqui embaixo">'+esc(LD.tx)+'</textarea></label><button type="button" class="seg" id="seg"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>'+SEGT+'</span></button><div class="erro" id="serr" role="alert" hidden></div><div class="audios">'+linAud(g=>g.les===LD.u,()=>'✔ Áudio · ')+'</div><div class="erro" id="ler" hidden>Escreva ou grave a descrição.</div>':'')+
   '<div class="g2"><button type="button" class="btn lin" data-a="cancelales">Cancelar</button>'+(LD.tp?'<button type="button" class="btn pri" data-a="salvales">Salvar lesão</button>':'')+'</div></div>'};
-const SEGT='Segure para gravar · até 10 s';
+const SEGT='Segure ou toque para gravar';
 function corpo(p){const k=p.k,e=p.ext&&p.ext[r(p.id)],e2=p.ext2&&p.ext2[r(p.id)];let h='';
   if(p.g)h+='<div class="guia '+(p.vm?'vm':'')+'">'+p.g+'</div>';if(p.gl)h+='<div class="guia vm" style="font-size:18px;display:grid;gap:10px">'+p.gl.map(x=>'<p>'+x+'</p>').join('')+'</div>';
   if(p.per)h+='<div class="guia">'+p.per.map(x=>'<p>'+x+'</p>').join('')+'</div>';
@@ -485,10 +488,10 @@ const A={async cancelales(){await recFim();if(!LD)return;if(!E.les.some(l=>l.u==
   maisequip(){E.R.equip=[...(r('equip')?.length?r('equip'):['']),''];desenha();[...R.querySelectorAll('[data-qq]')].pop().focus()},
   maisbomb(){E.R.bomb=[...(r('bomb')?.length?r('bomb'):['']),''];desenha();[...R.querySelectorAll('[data-bb]')].pop().focus()},verficha(){abre('ficha')}};
 R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const m=e.target.closest('[data-mapa]');if(m)tocou(m,e,e.target.closest('[data-reg]'));else if(e.target.id==='folha')folha==='les'?A.cancelales():fecha();return}const d=b.dataset;
-  if(b.id==='cx'){sair();return}if(b.id==='gravando'){recFim();return}if(d.ou){ouve(d.ou,b);return}
+  if(b.id==='cx'){sair();return}if(b.id==='gravando'){recFim();return}if(b.id==='seg'){if(e.detail===0)comecaSeg();return}if(d.ou){ouve(d.ou,b);return}
   if(d.fx){apagaArq(E.fotos.splice(d.fx,1)[0].a);desenha();return}
   if(d.amp){abre('amp:'+d.amp);return}
-  if(d.ax){apagaArq(E.grav.splice(d.ax,1)[0].a);if(LD)abre('les');else desenha();return}
+  if(d.ax){tiraGrupo(d.ax);if(LD)abre('les');else desenha();return}
   if(d.le){LD={...E.les[d.le]};abre('les');return}if(d.lx){const l=E.les.splice(d.lx,1)[0];tiraLes(l.u);desenha();return}
   if(d.a){A[d.a]();return}
   if(d.f==='gravar'){geral();return}if(d.f==='foto'){FO='oc';recFim().then(()=>abre('cam'));return}
@@ -513,7 +516,9 @@ const LINK={};
 const url=a=>LINK[a]||'';
 const op2=(modo,fn)=>new Promise((ok,ruim)=>{if(!bd)return ruim(new Error('sem banco'));try{const t=bd.transaction('arquivos',modo,modo==='readwrite'?{durability:'strict'}:undefined),q=fn(t.objectStore('arquivos'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>ruim(t.error)}catch(e){ruim(e)}});
 async function guardaArq(tipo,blob){const id='A-'+uid(),mime=blob.type.split(';')[0];const dados=await blob.arrayBuffer();await op2('readwrite',s=>s.put({id,ficha:E.id_app,tipo,mime,dados}));LINK[id]=URL.createObjectURL(blob);return id}
-function apagaArq(a){if(TOCA.a===a)calaAudio();if(LINK[a]){URL.revokeObjectURL(LINK[a]);delete LINK[a]}return op2('readwrite',s=>s.delete(a)).catch(()=>{})}
+function apagaArq(a){if(TOCA.a)calaAudio();if(LINK[a]){URL.revokeObjectURL(LINK[a]);delete LINK[a]}return op2('readwrite',s=>s.delete(a)).catch(()=>{})}
+const doGrupo=k=>E.grav.filter(g=>(g.gr||g.a)===k);
+function tiraGrupo(k){const l=doGrupo(k);l.forEach(g=>apagaArq(g.a));E.grav=E.grav.filter(g=>!l.includes(g))}
 function tiraLes(u){E.grav.filter(g=>g.les===u).forEach(g=>apagaArq(g.a));E.grav=E.grav.filter(g=>g.les!==u)}
 const usados=()=>[...E.grav.map(g=>g.a),...E.fotos.map(f=>f.a),...Object.values(E.ass).flatMap(x=>[x.a,x.r])];
 /* Ao abrir: carrega os arquivos da ficha e apaga sobras de ficha que não existe mais (a fila da etapa 3 fica de fora) */
@@ -522,41 +527,54 @@ async function carregaArqs(){let l=[],fila=[];try{l=await op2('readonly',s=>s.ge
 let RT=0;function recado(x,ms=3200){const b=$('#recado');b.textContent=x;b.hidden=false;clearTimeout(RT);RT=setTimeout(()=>{b.hidden=true},ms)}
 const hms=()=>new Date().toTimeString().slice(0,8);
 
-/* ===== Gravador: uma gravação por vez, no máximo 10 segundos ===== */
-const LIM=10000;let REC=null,MIC=null,MICT=0;
+/* ===== Gravador: segurar grava até soltar; um toque rápido grava até o próximo toque. Sem limite para quem fala.
+   Por dentro, a cada 50 s o app fecha um arquivo e já segue no próximo: a transcrição do site só aceita áudio curto
+   e, se o celular desligar, só se perde o último pedaço. */
+const PED=window.TESTE_PEDACO||50000;let REC=null,MIC=null,MICT=0,TELA=null;
 const TOCA={a:'',o:null,b:null};
 function calaAudio(){if(TOCA.o)TOCA.o.pause();if(TOCA.b)TOCA.b.textContent='Ouvir';TOCA.a='';TOCA.o=TOCA.b=null}
-function ouve(a,b){const era=TOCA.a;calaAudio();if(era===a)return;const o=new Audio(url(a));TOCA.a=a;TOCA.o=o;TOCA.b=b;b.textContent='Parar';o.onended=calaAudio;o.play().catch(()=>{calaAudio();recado('Não foi possível tocar este áudio.')})}
+function ouve(k,b){const era=TOCA.a;calaAudio();if(era===k)return;const l=doGrupo(k).map(g=>g.a);TOCA.a=k;TOCA.b=b;b.textContent='Parar';
+  const toca=()=>{if(TOCA.a!==k)return;const a=l.shift();if(!a){calaAudio();return}const o=TOCA.o=new Audio(url(a));o.onended=toca;o.play().catch(()=>{if(TOCA.a===k){calaAudio();recado('Não foi possível tocar este áudio.')}})};toca()}
 const soltaMic=()=>{clearTimeout(MICT);if(MIC)MIC.getTracks().forEach(t=>t.stop());MIC=null};
 async function pegaMic(){clearTimeout(MICT);if(MIC&&MIC.getAudioTracks().some(t=>t.readyState==='live'))return MIC;
-  if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('sem gravador');MIC=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,noiseSuppression:true,echoCancellation:true}});return MIC}
+  if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('sem gravador');const m=await navigator.mediaDevices.getUserMedia({audio:true});if(MIC&&MIC!==m)MIC.getTracks().forEach(t=>t.stop());MIC=m;if(!REC)MICT=setTimeout(soltaMic,20000);return MIC}
 const formato=()=>['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(m=>MediaRecorder.isTypeSupported(m))||'';
 /* onde: {geral:1,id,q} | {les,q} | {id,q} */
-async function recIni(onde){if(REC)return;calaAudio();const x=REC={onde,t0:0,ped:Date.now(),quer:1,partes:[],fim:null};x.fim=new Promise(ok=>x.ok=ok);pinta();
-  let mic;try{mic=await pegaMic()}catch(e){REC=null;x.ok();pinta();recado(e.name==='NotAllowedError'?'Libere o microfone para o app nas configurações do celular.':'O microfone não abriu neste celular.',5000);return}
-  if(!x.quer){REC=null;x.ok();MICT=setTimeout(soltaMic,20000);pinta();recado(Date.now()-x.ped>1500?'Microfone liberado. Segure de novo para gravar.':'Continue segurando enquanto fala.');return}
-  let m;try{const f=formato();m=x.m=new MediaRecorder(mic,f?{mimeType:f,audioBitsPerSecond:32000}:{});m.ondataavailable=e=>{if(e.data&&e.data.size)x.partes.push(e.data)};m.onstop=()=>recGuarda(x);m.onerror=()=>recFim();m.start()}catch(e){REC=null;x.ok();soltaMic();pinta();recado('O gravador não abriu neste celular.');return}
-  x.t0=Date.now();x.lim=setTimeout(()=>{x.cheio=1;recFim()},LIM);x.tic=setInterval(pinta,200);pinta()}
-function recFim(soDentro){const x=REC;if(!x||(soDentro&&x.onde.geral))return Promise.resolve();x.quer=0;if(x.m&&x.m.state!=='inactive'){clearTimeout(x.lim);x.dur=Date.now()-x.t0;x.m.stop()}return x.fim}
-async function recGuarda(x){clearTimeout(x.lim);clearInterval(x.tic);REC=null;MICT=setTimeout(soltaMic,20000);const o=x.onde,ms=x.dur||Date.now()-x.t0;
-  try{const b=new Blob(x.partes,{type:(x.m.mimeType||x.partes[0]?.type||'audio/webm')});
-    if(ms<600||!b.size)recado('Continue segurando enquanto fala.');
-    else{const a=await guardaArq('audio',b);E.grav.push({a,...o,s:Math.min(10,Math.max(1,Math.round(ms/1000))),h:new Date(x.t0).toTimeString().slice(0,8)});if(o.id&&!o.geral)delete E.P[o.id];
-      if(x.cheio)recado(o.geral?'Parou em 10 segundos. Toque em Gravar para continuar.':'Parou em 10 segundos. Segure de novo para continuar.',4500);else if(o.geral)recado('✔ Áudio geral guardado.');
-      if(caixa.hidden||(o.geral&&E.id!=='fim'))guarda();else if(o.les){if(LD&&folha==='les')abre('les');guarda()}else if(!folha)desenha();else guarda()}
-  }catch(e){recado('O áudio NÃO foi guardado: falta espaço no celular. Escreva a resposta.',6000)}
-  x.ok();pinta()}
-function geral(){if(REC){recFim();return}const p=passos().find(x=>x.id===E.id)||{};recIni({geral:1,id:E.id,q:p.q||''})}
-R.addEventListener('pointerdown',async e=>{const b=e.target.closest('#seg');if(!b||e.button!==0)return;try{b.setPointerCapture(e.pointerId)}catch(x){}
-  SEGU=1;if(REC)await recFim();if(!SEGU)return;const p=passos().find(x=>x.id===E.id);recIni(LD?{les:LD.u,q:LD.reg}:{id:p.id,q:p.q})});
-let SEGU=0;const solta=()=>{SEGU=0;recFim(1)};
-['pointerup','pointercancel'].forEach(n=>R.addEventListener(n,e=>{if(SEGU)solta()}));addEventListener('blur',()=>{if(SEGU)solta()});
+const erroMic=x=>{const e=$('#serr');if(e){e.textContent=x;e.hidden=false}else recado(x,6000)};
+async function telaAcesa(liga){try{if(liga){if(!TELA&&navigator.wakeLock)TELA=await navigator.wakeLock.request('screen');if(!REC&&TELA){TELA.release();TELA=null}}else if(TELA){TELA.release();TELA=null}}catch(e){TELA=null}}
+async function recIni(onde){if(REC)return;calaAudio();const se=$('#serr');if(se)se.hidden=true;const x=REC={onde,gr:'G-'+uid(),t0:0,quer:1,n:0,pend:[],fim:null};x.fim=new Promise(ok=>x.ok=ok);pinta();
+  try{x.mic=await Promise.race([pegaMic(),new Promise((k,ruim)=>{x.larga=ruim;x.esp=setTimeout(()=>ruim({name:'SemResposta'}),20000)})]);clearTimeout(x.esp)}catch(e){clearTimeout(x.esp);if(REC===x)REC=null;x.ok();pinta();if(e.name==='Desistiu')return;erroMic(e.name==='SemResposta'?'O celular não liberou o microfone. Veja se apareceu um pedido de permissão e toque de novo. Se não apareceu, abra esta página direto no Chrome (Android) ou no Safari (iPhone).':e.name==='NotAllowedError'?'O microfone está bloqueado. Libere o microfone para esta página nas configurações do celular e toque de novo.':'O microfone não abriu neste celular ('+(e.name||'erro')+'). Escreva a resposta.');return}
+  if(!x.quer){REC=null;x.ok();MICT=setTimeout(soltaMic,20000);pinta();return}
+  try{pedaco(x)}catch(e){REC=null;x.ok();soltaMic();pinta();erroMic('O gravador não abriu neste celular ('+(e.name||'erro')+'). Escreva a resposta.');return}
+  x.t0=Date.now();x.tic=setInterval(pinta,200);x.troca=setInterval(()=>{const v=x.m;try{pedaco(x);setTimeout(()=>{if(v.state!=='inactive')v.stop()},300)}catch(e){}},PED);telaAcesa(1);pinta()}
+/* Abre um arquivo novo no mesmo microfone; quando ele fecha, é guardado na hora */
+function pedaco(x){const f=formato(),m=new MediaRecorder(x.mic,f?{mimeType:f,audioBitsPerSecond:32000}:{}),partes=[],t0=Date.now(),n=x.n++;
+  m.ondataavailable=e=>{if(e.data&&e.data.size)partes.push(e.data)};m.onerror=()=>{x.falha=1;recFim()};
+  x.pend.push(new Promise(ok=>{m.onstop=async()=>{const ms=Date.now()-t0;try{const b=new Blob(partes,{type:m.mimeType||partes[0]?.type||'audio/webm'});
+    if(b.size&&(ms>=600||n)){const a=await guardaArq('audio',b),g={a,gr:x.gr,n,...x.onde,s:Math.max(1,Math.round(ms/1000)),h:new Date(t0).toTimeString().slice(0,8)};
+      const i=E.grav.findIndex(y=>y.gr===x.gr&&y.n>n);i<0?E.grav.push(g):E.grav.splice(i,0,g);guarda()}}catch(e){x.falha=1}ok()}}));
+  m.start();x.m=m}
+function recFim(soDentro){const x=REC;if(!x||(soDentro&&x.onde.geral))return Promise.resolve();x.quer=0;if(!x.mic&&x.larga){x.larga({name:'Desistiu'});return x.fim}if(x.m&&!x.fechou){x.fechou=1;clearInterval(x.troca);clearInterval(x.tic);
+    if(x.m.state!=='inactive')x.m.stop();Promise.race([Promise.all(x.pend),new Promise(k=>setTimeout(k,6000))]).then(()=>recPronto(x))}return x.fim}
+function recPronto(x){REC=null;telaAcesa(0);MICT=setTimeout(soltaMic,20000);const o=x.onde,tem=doGrupo(x.gr).length;x.ok();
+  if(tem&&o.id&&!o.geral)delete E.P[o.id];
+  if(caixa.hidden||(o.geral&&E.id!=='fim'))guarda();else if(o.les){if(LD&&folha==='les')abre('les');guarda()}else if(!folha)desenha();else guarda();
+  pinta();
+  if(x.falha)erroMic('Parte do áudio NÃO foi guardada. Verifique o espaço do celular e escreva o que faltar.');
+  else if(!tem)erroMic('A gravação ficou curta demais. Segure o botão, ou toque nele, e fale.');
+  else if(o.geral)recado('✔ Áudio geral guardado.')}
+function geral(){if(REC){const g=REC.onde.geral;recFim().then(()=>{if(!g)geral()});return}const p=passos().find(x=>x.id===E.id)||{};recIni({geral:1,id:E.id,q:p.q||''})}
+/* Botão da pergunta ou da lesão. DEDO: segurando agora. Se o celular cancelar o toque (ex.: janela de permissão), a gravação continua e para com um toque. */
+let DEDO=0,DT=0;
+async function comecaSeg(){const g=REC&&REC.onde.geral;if(REC){await recFim();if(!g){DEDO=0;return}}const p=passos().find(x=>x.id===E.id);if(p&&$('#seg'))recIni(LD?{les:LD.u,q:LD.reg}:{id:p.id,q:p.q})}
+R.addEventListener('pointerdown',e=>{const b=e.target.closest('#seg');if(!b||e.button!==0)return;try{b.setPointerCapture(e.pointerId)}catch(x){}DEDO=1;DT=Date.now();comecaSeg()});
+R.addEventListener('pointerup',()=>{if(!DEDO)return;DEDO=0;if(Date.now()-DT>600&&REC&&REC.t0&&!REC.onde.geral)recFim(1);else pinta()});
+R.addEventListener('pointercancel',()=>{if(DEDO){DEDO=0;pinta()}});
 R.addEventListener('contextmenu',e=>{if(e.target.closest('#seg'))e.preventDefault()});
-R.addEventListener('keydown',e=>{if(e.target.id==='seg'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat&&!REC){SEGU=1;const p=passos().find(x=>x.id===E.id);recIni(LD?{les:LD.u,q:LD.reg}:{id:p.id,q:p.q})}}});
-R.addEventListener('keyup',e=>{if(SEGU&&(e.key===' '||e.key==='Enter'))solta()});
-function pintaRec(){const x=REC,g=$('#gravando'),ge=!!(x&&x.onde.geral),s=x&&x.t0?Math.min(10,Math.floor((Date.now()-x.t0)/1000)):0;g.hidden=!ge;if(ge)g.lastElementChild.textContent=x.t0?'Gravando · '+s+' de 10 s · toque para parar':'Abrindo o microfone…';
+
+function pintaRec(){const x=REC,g=$('#gravando'),ge=!!(x&&x.onde.geral),s=x&&x.t0?tempo(Math.floor((Date.now()-x.t0)/1000)):'';g.hidden=!ge;if(ge)g.lastElementChild.textContent=x.t0?'Gravando · '+s+' · toque para parar':'Abrindo o microfone…';
   const f=$('#ferr [data-f=gravar]');f.classList.toggle('on',ge);f.querySelector('span').textContent=ge?'Parar':'Gravar';
-  const b=$('#seg');if(b){const on=!!x&&!ge;b.classList.toggle('on',on&&!!x.t0);b.lastElementChild.textContent=!on?SEGT:x.t0?'Gravando · '+s+' de 10 s · solte para parar':'Abrindo o microfone…'}}
+  const b=$('#seg');if(b){const on=!!x&&!ge;b.classList.toggle('on',on);b.querySelector('span').textContent=!on?SEGT:x.t0?'Gravando · '+s+(DEDO?' · solte para parar':' · toque para parar'):'Abrindo o microfone…'}}
 
 /* ===== Câmera: só foto batida na hora, nunca da galeria ===== */
 let FO='oc',LADO='environment',CAM=null,AI=null,LOC=null,CAMN=0;
