@@ -165,7 +165,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 <div class="barra-acao" id="barra" hidden><div class="dentro" id="barraDentro"></div></div>
 
 
-<script>window.TESTE_DIAG=5;window.CONFIG_DEMO={"versao_lista": "2026-12-23.1", "contratos": [{"id": "SVV", "nome": "Shopping Vila Velha"}], "turnos": [{"id": "T07", "nome": "Dia 7h às 19h", "contrato": "SVV", "checklists": "todos", "inicio": "07:00", "prazo": "09:00"}, {"id": "T10", "nome": "Dia 10h às 22h", "contrato": "SVV", "checklists": "todos", "inicio": "10:00", "prazo": "11:00"}, {"id": "T19", "nome": "Noite 19h às 7h", "contrato": "SVV", "checklists": "todos", "inicio": "19:00", "prazo": "21:00"}], "funcionarios": [{"matricula": "900001", "nome": "Ana Exemplo", "contrato": "SVV"}, {"matricula": "900002", "nome": "Bruno Exemplo", "contrato": "SVV"}, {"matricula": "900003", "nome": "Carla Exemplo", "contrato": "SVV"}, {"matricula": "900004", "nome": "Diego Exemplo", "contrato": "SVV"}, {"matricula": "900005", "nome": "Elisa Exemplo", "contrato": "SVV"}, {"matricula": "900006", "nome": "Fábio Exemplo", "contrato": "SVV"}, {"matricula": "900007", "nome": "Gisele Exemplo", "contrato": "SVV"}, {"matricula": "900008", "nome": "Hugo Exemplo", "contrato": "SVV"}], "checklists": [{"id": "KIT_DEMO", "nome": "Kit de exemplo", "contrato": "SVV"}], "campos": [], "escala": [], "itens": [{"id": "KD1", "checklist": "KIT_DEMO", "nome": "Lanterna", "bloco": "Geral", "tipo": "status", "opcoes": "", "texto_se": ""}]}</script>
+<script>window.TESTE_DIAG=6;window.CONFIG_DEMO={"versao_lista": "2026-12-23.1", "contratos": [{"id": "SVV", "nome": "Shopping Vila Velha"}], "turnos": [{"id": "T07", "nome": "Dia 7h às 19h", "contrato": "SVV", "checklists": "todos", "inicio": "07:00", "prazo": "09:00"}, {"id": "T10", "nome": "Dia 10h às 22h", "contrato": "SVV", "checklists": "todos", "inicio": "10:00", "prazo": "11:00"}, {"id": "T19", "nome": "Noite 19h às 7h", "contrato": "SVV", "checklists": "todos", "inicio": "19:00", "prazo": "21:00"}], "funcionarios": [{"matricula": "900001", "nome": "Ana Exemplo", "contrato": "SVV"}, {"matricula": "900002", "nome": "Bruno Exemplo", "contrato": "SVV"}, {"matricula": "900003", "nome": "Carla Exemplo", "contrato": "SVV"}, {"matricula": "900004", "nome": "Diego Exemplo", "contrato": "SVV"}, {"matricula": "900005", "nome": "Elisa Exemplo", "contrato": "SVV"}, {"matricula": "900006", "nome": "Fábio Exemplo", "contrato": "SVV"}, {"matricula": "900007", "nome": "Gisele Exemplo", "contrato": "SVV"}, {"matricula": "900008", "nome": "Hugo Exemplo", "contrato": "SVV"}], "checklists": [{"id": "KIT_DEMO", "nome": "Kit de exemplo", "contrato": "SVV"}], "campos": [], "escala": [], "itens": [{"id": "KD1", "checklist": "KIT_DEMO", "nome": "Lanterna", "bloco": "Geral", "tipo": "status", "opcoes": "", "texto_se": ""}]}</script>
 <script>
 /* Figura do corpo: desenho montado a partir de react-native-body-highlighter 3.2.0
    (MIT License, Copyright (c) 2022 ELABBASSI Hicham), com rosto, costas e divisões próprios.
@@ -267,7 +267,7 @@ canvas{width:100%;height:170px;border:2px dashed var(--linha);border-radius:10px
 .cam{position:relative;background:#11151f;border-radius:14px;overflow:hidden}.cam video{width:100%;height:min(52vh,430px);object-fit:cover;display:block}
 .audios .bts{display:flex}.audios span,.lst span{min-width:0;overflow-wrap:anywhere}.recado{position:absolute;left:16px;right:16px;top:calc(98px + env(safe-area-inset-top,0px));z-index:20;background:#1F273F;color:#fff;border:1px solid #5B6B95;border-radius:12px;padding:13px 16px;font-weight:600;text-align:center}
 .disparo:disabled{opacity:.35}</style><div class="fone" id="fone"><header class="topo"><img alt="Brasil Gestão"><button class="cx" id="cx" type="button">Sair</button></header>
-  <div class="faixa"><span><b style="color:#FCE61A">TESTE 5</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
+  <div class="faixa"><span><b style="color:#FCE61A">TESTE 6</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
   <div class="prog" id="prog"><i></i></div>
   <div class="recado" id="recado" role="status" hidden></div>
   <main class="corpo" id="corpo" tabindex="-1"></main>
@@ -497,7 +497,9 @@ const A={async cancelales(){await recFim();if(!LD)return;if(!E.les.some(l=>l.u==
   maisequip(){E.R.equip=[...(r('equip')?.length?r('equip'):['']),''];desenha();[...R.querySelectorAll('[data-qq]')].pop().focus()},
   maisbomb(){E.R.bomb=[...(r('bomb')?.length?r('bomb'):['']),''];desenha();[...R.querySelectorAll('[data-bb]')].pop().focus()},verficha(){abre('ficha')}};
 R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const m=e.target.closest('[data-mapa]');if(m)tocou(m,e,e.target.closest('[data-reg]'));else if(e.target.id==='folha')folha==='les'?A.cancelales():fecha();return}const d=b.dataset;
-  if(b.id==='cx'){sair();return}if(b.id==='seg'){if(Date.now()-Math.max(DT,DU)>900){if(REC)recFim();else recado('Segure o botão enquanto fala e solte no fim.')}return}if(d.ou){ouve(d.ou);return}
+  if(b.id==='cx'){sair();return}
+  /* gravando a resposta e tocou em Próximo ou numa etapa: guarda o áudio primeiro, depois segue */
+  if(REC&&!REC.onde.geral&&(d.a==='prox'||d.ir2||d.ir)){const a=d.a,i=d.ir2||d.ir;recFim().then(()=>{if(a==='prox')A.prox();else{const n=R.querySelector('[data-ir2="'+i+'"],[data-ir="'+i+'"]');if(n)n.click()}});return}if(b.id==='seg'){if(Date.now()-Math.max(DT,DU)>900){if(REC)recFim();else recado('Segure o botão enquanto fala e solte no fim.')}return}if(d.ou){ouve(d.ou);return}
   if(d.fx){apagaArq(E.fotos.splice(d.fx,1)[0].a);desenha();return}
   if(d.amp){abre('amp:'+d.amp);return}
   if(d.ax){tiraGrupo(d.ax);if(LD)abre('les');else desenha();return}
@@ -565,7 +567,7 @@ const formato=()=>['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus']
 /* onde: {geral:1,id,q} | {les,q} | {id,q} */
 const erroMic=x=>{const e=$('#serr');if(e){e.textContent=x;e.hidden=false}else recado(x,6000)};
 async function telaAcesa(liga){try{if(liga){if(!TELA&&navigator.wakeLock)TELA=await navigator.wakeLock.request('screen');if(!REC&&TELA){TELA.release();TELA=null}}else if(TELA){TELA.release();TELA=null}}catch(e){TELA=null}}
-async function recIni(onde){if(REC){diag('já havia uma gravação aberta');return}diag('pedindo o microfone…');if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='prompt'&&REC)clearTimeout(REC.esp);diag('permissão: '+({granted:'liberada',denied:'BLOQUEADA',prompt:'vai perguntar'}[p.state]||p.state))},()=>{});calaAudio();const se=$('#serr');if(se)se.hidden=true;const x=REC={onde,gr:'G-'+uid(),t0:0,quer:1,n:0,pend:[],fim:null};x.fim=new Promise(ok=>x.ok=ok);pinta();
+async function recIni(onde,barra){if(REC){diag('já havia uma gravação aberta');return}diag('pedindo o microfone…');if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='prompt'&&REC)clearTimeout(REC.esp);diag('permissão: '+({granted:'liberada',denied:'BLOQUEADA',prompt:'vai perguntar'}[p.state]||p.state))},()=>{});calaAudio();const se=$('#serr');if(se)se.hidden=true;const x=REC={onde,barra,gr:'G-'+uid(),t0:0,quer:1,n:0,pend:[],fim:null};x.fim=new Promise(ok=>x.ok=ok);pinta();
   try{x.mic=await Promise.race([pegaMic(),new Promise((k,ruim)=>{x.larga=ruim;x.esp=setTimeout(()=>ruim({name:'SemResposta'}),20000)})]);clearTimeout(x.esp);const k=x.mic.getAudioTracks()[0];diag('microfone abriu'+(k?' ('+k.readyState+(k.muted?', MUDO':'')+')':' SEM FAIXA'))}catch(e){clearTimeout(x.esp);diag('FALHOU: '+e.name+(e.message?' – '+String(e.message).slice(0,90):''));if(REC===x)REC=null;x.ok();pinta();if(e.name==='Desistiu')return;erroMic(e.name==='SemResposta'?'O celular não liberou o microfone. Veja se apareceu um pedido de permissão e toque de novo. Se não apareceu, abra esta página direto no Chrome (Android) ou no Safari (iPhone).':e.name==='NotAllowedError'?'O microfone está bloqueado. Libere o microfone para esta página nas configurações do celular e toque de novo.':'O microfone não abriu neste celular ('+(e.name||'erro')+'). Escreva a resposta.');return}
   if(!x.quer){REC=null;x.ok();MICT=setTimeout(soltaMic,20000);pinta();return}
   try{pedaco(x);diag('gravador: '+x.m.state)}catch(e){diag('GRAVADOR FALHOU: '+e.name+' – '+String(e.message).slice(0,90));REC=null;x.ok();soltaMic();pinta();erroMic('O gravador não abriu neste celular ('+(e.name||'erro')+'). Escreva a resposta.');return}
@@ -586,7 +588,7 @@ function recPronto(x){REC=null;telaAcesa(0);MICT=setTimeout(soltaMic,20000);cons
   if(x.falha)erroMic('Parte do áudio NÃO foi guardada. Verifique o espaço do celular e escreva o que faltar.');
   else if(!tem)erroMic('A gravação ficou curta demais. Segure o botão enquanto fala e solte no fim.');
   else if(o.geral)recado('✔ Áudio geral guardado.')}
-function geral(){if(REC){const g=REC.onde.geral;recFim().then(()=>{if(!g)geral()});return}const p=passos().find(x=>x.id===E.id)||{};recIni({geral:1,id:E.id,q:p.q||''})}
+function geral(){if(REC){const g=REC.barra;recFim().then(()=>{if(!g)geral()});return}const p=passos().find(x=>x.id===E.id)||{};recIni($('#seg')&&!folha&&p.id?{id:p.id,q:p.q}:{geral:1,id:E.id,q:p.q||''},1)}
 /* Botão da pergunta ou da lesão: grava só enquanto o dedo está nele. Se o áudio geral estiver gravando, um toque nele para. */
 let DEDO=0,DT=0;
 async function comecaSeg(){if(REC){recFim();return}const p=passos().find(x=>x.id===E.id);if(p&&$('#seg'))recIni(LD?{les:LD.u,q:LD.reg}:{id:p.id,q:p.q})}
@@ -602,7 +604,7 @@ function ligaSeg(){const b=$('#seg');if(!b||b.ligado)return;b.ligado=1;
 R.addEventListener('keydown',e=>{if(e.target.id==='seg'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)desce(e,'teclado')}});R.addEventListener('keyup',e=>{if(e.target.id==='seg'&&(e.key===' '||e.key==='Enter')){e.preventDefault();sobe('teclado')}});
 R.addEventListener('contextmenu',e=>{if(e.target.closest('#seg'))e.preventDefault()});
 
-function pintaRec(){ligaSeg();pintaDiag();const x=REC,ge=!!(x&&x.onde.geral),s=x&&x.t0?tempo(Math.floor((Date.now()-x.t0)/1000)):'';
+function pintaRec(){ligaSeg();pintaDiag();const x=REC,ge=!!(x&&x.barra),s=x&&x.t0?tempo(Math.floor((Date.now()-x.t0)/1000)):'';
   const f=$('#ferr [data-f=gravar]');f.classList.toggle('on',ge);f.querySelector('span').textContent=ge?(s?'Parar '+s:'Espere…'):'Gravar';
   const b=$('#seg');if(b){b.classList.toggle('on',!!s);b.querySelector('span').textContent=!x?SEGT:!s?'Espere, abrindo o microfone…':'Gravando · '+s+(ge?' · toque para parar':' · solte para parar')}}
 
@@ -1204,7 +1206,7 @@ function telaPorta() {
     el("div", { style: "display:flex;gap:10px;margin-top:12px" }, el("button", { type: "button", class: "btn btn-sec", style: "flex:1", onclick: () => { pergunta.hidden = true; } }, "Não"),
       el("button", { type: "button", class: "btn", style: "flex:1;background:#C62828;color:#fff", onclick: async () => { if (await OC.descartar()) telaPorta(); else pergunta.firstChild.textContent = "Não foi possível apagar. Tente de novo."; } }, "Descartar")));
   const nomeC = (CFG.contratos.find(c => c.id === S.contrato) || {}).nome || "";
-  tela(MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 5. Nada é enviado. Não use dados de vítimas de verdade.") : null,
+  tela(MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 6. Nada é enviado. Não use dados de vítimas de verdade.") : null,
     el("div", { id: "porta" }, el("h1", {}, "O que você vai registrar?"), el("p", { class: "sub" }, nomeC)),
     ini ? el("div", { class: "bloco" }, el("h2", {}, "Ocorrência em andamento"), el("p", { class: "info", style: "margin:0" }, "Começou em " + horaLocal(ini) + ". Está guardada neste celular."),
       el("div", { style: "display:flex;gap:10px" }, el("button", { type: "button", class: "btn", style: "flex:1;background:#15803D;color:#fff", onclick: () => OC.abrir() }, "Continuar"),
@@ -1249,7 +1251,7 @@ function telaInicio() {
     if (!MODO_DEMO && !temSenha(S.matricula)) { erro.replaceChildren("Você ainda não criou o seu acesso. Toque em ", el("strong", {}, "Criar meu acesso"), " e use o código que chegou no seu e-mail."); erro.hidden = false; return; }
     telaEscolha(); } }, "Continuar");
   tela(el("button", { class: "voltar", onclick: telaPorta }, "‹ Voltar ao início"),
-    MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 5. Nada é enviado. Não use dados de vítimas de verdade.") : null,
+    MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 6. Nada é enviado. Não use dados de vítimas de verdade.") : null,
     el("div", {}, el("h1", {}, "Identificação"), el("p", { class: "sub" }, "Escolha o contrato, o seu nome e o turno em que está trabalhando.")),
     el("div", { class: "bloco" },
       el("div", {}, el("label", { class: "rot", for: "contrato" }, "Contrato"), selContrato),
