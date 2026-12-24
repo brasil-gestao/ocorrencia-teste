@@ -165,7 +165,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 <div class="barra-acao" id="barra" hidden><div class="dentro" id="barraDentro"></div></div>
 
 
-<script>window.TESTE_DIAG=9;window.CONFIG_DEMO={"versao_lista": "2026-12-23.1", "contratos": [{"id": "SVV", "nome": "Shopping Vila Velha"}], "turnos": [{"id": "T07", "nome": "Dia 7h às 19h", "contrato": "SVV", "checklists": "todos", "inicio": "07:00", "prazo": "09:00"}, {"id": "T10", "nome": "Dia 10h às 22h", "contrato": "SVV", "checklists": "todos", "inicio": "10:00", "prazo": "11:00"}, {"id": "T19", "nome": "Noite 19h às 7h", "contrato": "SVV", "checklists": "todos", "inicio": "19:00", "prazo": "21:00"}], "funcionarios": [{"matricula": "900001", "nome": "Ana Exemplo", "contrato": "SVV", "h": "90333aa737a737d1ae3036565c45b082c04f58db2c85501816ac11abc2e66cb3"}, {"matricula": "900002", "nome": "Bruno Exemplo", "contrato": "SVV", "h": "db487d3d1f1cdf6e358df17b14d084cdcd76148cc1a8f9cc7d2d75298305fddd"}, {"matricula": "900003", "nome": "Carla Exemplo", "contrato": "SVV", "h": "98dc2384ea15d668cfd72842ed2499e520d03908a6b67765144370159c8d6944"}, {"matricula": "900004", "nome": "Diego Exemplo", "contrato": "SVV", "h": "e89ebe9114d96ee942429377dc6e1fcf4c4a3802eadbabf97eba5f8cca3d6f34"}, {"matricula": "900005", "nome": "Elisa Exemplo", "contrato": "SVV", "h": "9955cafb50e853a4e298e5bee61b6cbc733d16910eacd6186246e066bb56f634"}, {"matricula": "900006", "nome": "Fábio Exemplo", "contrato": "SVV", "h": "8b816b10dd747cc4fdb775b45f15d6972c1a39301d7dae68b7084e11a2fb3e87"}, {"matricula": "900007", "nome": "Gisele Exemplo", "contrato": "SVV", "h": "f876dcc6a1c92b240522b4735c6d31f79bd6785f48a31f1ccd83ae17cdede2ca"}, {"matricula": "900008", "nome": "Hugo Exemplo", "contrato": "SVV", "h": "f10ab8d6fae69e307a7fffea61966f4b9422725ba50e9596a7b79edf0fac409a"}], "checklists": [{"id": "KIT_DEMO", "nome": "Kit de exemplo", "contrato": "SVV"}], "campos": [], "escala": [], "itens": [{"id": "KD1", "checklist": "KIT_DEMO", "nome": "Lanterna", "bloco": "Geral", "tipo": "status", "opcoes": "", "texto_se": ""}]}</script>
+<script>window.TESTE_DIAG=10;window.CONFIG_DEMO={"versao_lista": "2026-12-23.1", "contratos": [{"id": "SVV", "nome": "Shopping Vila Velha"}], "turnos": [{"id": "T07", "nome": "Dia 7h às 19h", "contrato": "SVV", "checklists": "todos", "inicio": "07:00", "prazo": "09:00"}, {"id": "T10", "nome": "Dia 10h às 22h", "contrato": "SVV", "checklists": "todos", "inicio": "10:00", "prazo": "11:00"}, {"id": "T19", "nome": "Noite 19h às 7h", "contrato": "SVV", "checklists": "todos", "inicio": "19:00", "prazo": "21:00"}], "funcionarios": [{"matricula": "900001", "nome": "Ana Exemplo", "contrato": "SVV", "h": "90333aa737a737d1ae3036565c45b082c04f58db2c85501816ac11abc2e66cb3"}, {"matricula": "900002", "nome": "Bruno Exemplo", "contrato": "SVV", "h": "db487d3d1f1cdf6e358df17b14d084cdcd76148cc1a8f9cc7d2d75298305fddd"}, {"matricula": "900003", "nome": "Carla Exemplo", "contrato": "SVV", "h": "98dc2384ea15d668cfd72842ed2499e520d03908a6b67765144370159c8d6944"}, {"matricula": "900004", "nome": "Diego Exemplo", "contrato": "SVV", "h": "e89ebe9114d96ee942429377dc6e1fcf4c4a3802eadbabf97eba5f8cca3d6f34"}, {"matricula": "900005", "nome": "Elisa Exemplo", "contrato": "SVV", "h": "9955cafb50e853a4e298e5bee61b6cbc733d16910eacd6186246e066bb56f634"}, {"matricula": "900006", "nome": "Fábio Exemplo", "contrato": "SVV", "h": "8b816b10dd747cc4fdb775b45f15d6972c1a39301d7dae68b7084e11a2fb3e87"}, {"matricula": "900007", "nome": "Gisele Exemplo", "contrato": "SVV", "h": "f876dcc6a1c92b240522b4735c6d31f79bd6785f48a31f1ccd83ae17cdede2ca"}, {"matricula": "900008", "nome": "Hugo Exemplo", "contrato": "SVV", "h": "f10ab8d6fae69e307a7fffea61966f4b9422725ba50e9596a7b79edf0fac409a"}], "checklists": [{"id": "KIT_DEMO", "nome": "Kit de exemplo", "contrato": "SVV"}], "campos": [], "escala": [], "itens": [{"id": "KD1", "checklist": "KIT_DEMO", "nome": "Lanterna", "bloco": "Geral", "tipo": "status", "opcoes": "", "texto_se": ""}]}</script>
 <script>
 /* Figura do corpo: desenho montado a partir de react-native-body-highlighter 3.2.0
    (MIT License, Copyright (c) 2022 ELABBASSI Hicham), com rosto, costas e divisões próprios.
@@ -195,7 +195,7 @@ const op1 = (modo, fn) => new Promise((ok, ruim) => { if (!bd) return ruim(new E
 /* Cada mudança é gravada na hora, uma de cada vez, sempre com o estado mais novo */
 let gravando = null, sujo = false, SALV = 0;
 function guarda() { if (!E.ini || SALV) return; sujo = true; if (!gravando) gravando = (async () => {
-  while (sujo) { sujo = false; try { await op1("readwrite", s => s.put(JSON.parse(JSON.stringify(E)), E.teste ? "midia" : "atual")); marcaErro(false); } catch (e) { marcaErro(true); } } gravando = null; })(); return gravando; }
+  while (sujo) { sujo = false; try { const c = JSON.parse(JSON.stringify(E)); if (E.edita) await mudaFila(E.id_app, r => r.situacao === "editando" ? Object.assign(r, { ficha: c }) : null); else await op1("readwrite", s => s.put(c, E.teste ? "midia" : "atual")); marcaErro(false); } catch (e) { marcaErro(true); } } gravando = null; })(); return gravando; }
 function marcaErro(v) { bdErro = v; const a = R && R.querySelector("#semguardar"); if (a) a.hidden = !v; }
 
 const caixa = document.createElement("div"); caixa.hidden = true; const R = caixa.attachShadow({ mode: "open" });
@@ -267,7 +267,7 @@ canvas{width:100%;height:170px;border:2px dashed var(--linha);border-radius:10px
 .cam{position:relative;background:#11151f;border-radius:14px;overflow:hidden}.cam video{width:100%;height:min(52vh,430px);object-fit:cover;display:block}
 .audios .bts{display:flex}.audios span,.lst span{min-width:0;overflow-wrap:anywhere}.recado{position:absolute;left:16px;right:16px;top:calc(98px + env(safe-area-inset-top,0px));z-index:20;background:#1F273F;color:#fff;border:1px solid #5B6B95;border-radius:12px;padding:13px 16px;font-weight:600;text-align:center}
 .disparo:disabled{opacity:.35}</style><div class="fone" id="fone"><header class="topo"><img alt="Brasil Gestão"><button class="cx" id="cx" type="button">Sair</button></header>
-  <div class="faixa"><span><b style="color:#FCE61A">TESTE 9</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
+  <div class="faixa"><span><b style="color:#FCE61A">TESTE 10</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
   <div class="prog" id="prog"><i></i></div>
   <div class="recado" id="recado" role="status" hidden></div>
   <main class="corpo" id="corpo" tabindex="-1"></main>
@@ -359,6 +359,19 @@ const passosTeste=()=>{const P=(id,k,q,o={})=>({id,k,q,sec:'Teste de mídia',n:'
   P('taud1','tseg','Áudio segurando o botão',{g:'Segure o botão, fale "teste de áudio" e solte. Depois toque em Ouvir.',falta:'Segure o botão e grave para continuar.'}),
   P('taud2','tbar','Áudio com dois toques',{g:'Toque em Gravar, na barra azul de baixo. Fale "teste de áudio" e toque em Parar. Depois toque em Ouvir.',falta:'Grave pela barra de baixo e toque em Parar para continuar.'}),
   P('tenv','tenv','Matrícula, senha e envio')]};
+/* Trocar uma resposta pode tirar perguntas da ficha (ex.: de Clínica para Trauma). O app avisa na hora; se a pessoa confirmar,
+   perde tudo o que estava nelas: respostas, descrições, áudios, fotos e assinaturas (gestão 24/12). */
+const chP=p=>p.id+JSON.stringify(p.ops||'');
+function perdas(k,v){if(E.teste)return [];const antes=passos(),R0=E.R;E.R={...R0,[k]:v};if(k==='avpu'&&v==='P'&&!E.R.pexpr)E.R.pexpr='Sim';const d=new Set(passos().map(chP));E.R=R0;return antes.filter(p=>p.k!=='fim'&&!d.has(chP(p)))}
+const chavesP=p=>['obs_'+p.id,...(p.k==='choques'?['choq','nchoq','choqh','nchoqh','choqok']:p.k==='multi'?['equip','equipout']:p.k==='sv'?['pas','pad','fr','fc']:p.k==='dest'?['','o','f','e'].map(x=>'dest'+p.i+x):p.cs?p.cs.map(c=>c[0]):[p.id,...Object.values(p.ext||{}).map(e=>e[0]),...Object.values(p.ext2||{}).map(e=>e[0])])];
+const cheia=k=>Array.isArray(r(k))?r(k).some(Boolean):t(k)!=='';
+function conteudo(l){const ids=new Set(l.map(p=>p.id)),c={g:E.grav.filter(g=>g.id&&ids.has(g.id)),f:E.fotos.filter(f=>ids.has(f.id)),s:l.filter(p=>p.pre&&E.ass[p.pre]).map(p=>p.pre)};
+  /* no SBV, só um toque em OK não pede aviso: a pergunta mudou de tipo e é respondida de novo */
+  c.r=l.filter(p=>chavesP(p).some(k=>cheia(k)&&!(p.n==='03.1 · SBV'&&k===p.id)));c.na=new Set(c.g.map(g=>g.gr||g.a)).size;c.tem=c.r.length+c.na+c.f.length+c.s.length>0;return c}
+function limpaPerg(l){const c=conteudo(l);c.g.forEach(g=>apagaArq(g.a));E.grav=E.grav.filter(g=>!c.g.includes(g));c.f.forEach(f=>apagaArq(f.a));E.fotos=E.fotos.filter(f=>!c.f.includes(f));
+  c.s.forEach(k=>{const q=E.ass[k];apagaArq(q.a);if(q.r)apagaArq(q.r);delete E.ass[k]});l.forEach(p=>{chavesP(p).forEach(k=>delete E.R[k]);delete E.P[p.id]})}
+let MUD=null;
+async function escolhe(k,v){if(REC&&(perdas(k,v).length))await recFim();const l=perdas(k,v);if(l.length&&conteudo(l).tem){MUD={k,v,l};abre('muda');return}if(l.length)limpaPerg(l);marca(k,v)}
 /* Trocou para uma escolha sem descrição: o áudio daquela resposta é descartado (gestão 24/12) */
 function semDescricao(p){const f=()=>{if(descreve(p)||!audio(p.id))return;E.grav.filter(g=>g.id===p.id&&!g.geral).forEach(g=>apagaArq(g.a));E.grav=E.grav.filter(g=>g.id!==p.id||g.geral);recado('Áudio descartado: a nova resposta não tem descrição.');if(E.id===p.id&&!folha)desenha();else guarda()};
   if(REC&&!REC.onde.geral)recFim().then(f);else f()}
@@ -394,7 +407,7 @@ function alertas(fc,pas,pad,fr,sat){const f=(r('faixa')||'')[0],id=num('vidade')
   if(sat!=null){if(sat<94)s(0,'SpO₂');else if(sat<=96)s(0,'SpO₂','y')}return o.join('')}
 
 /* ---- Desenho das telas ---- */
-const MAXN={vidade:3,idadeanos:2,vcont:11,hospt:11,testt:11,vmat:11,reccpf:11,testc:11,tmat:6,regmat:6};
+const MAXN={edmat:6,vidade:3,idadeanos:2,vcont:11,hospt:11,testt:11,vmat:11,reccpf:11,testc:11,tmat:6,regmat:6};
 const campo=(k,l,tp)=>{const id='c_'+k;return '<label class="c" for="'+id+'">'+l+(Array.isArray(tp)?'<select id="'+id+'" data-k="'+k+'"><option value="">Escolha…</option>'+tp.map(o=>'<option'+(r(k)===o?' selected':'')+'>'+o+'</option>').join('')+'</select>':'<input id="'+id+'" data-k="'+k+'" autocomplete="off" '+(tp==='date'||tp==='time'?'type="'+tp+'"':tp?'inputmode="'+tp+'" data-num="1" maxlength="'+(MAXN[k]||6)+'"':'')+' value="'+esc(r(k))+'">')+'</label>'};
 const area=(k,l)=>'<label class="c" for="c_'+k+'">'+l+'<textarea id="c_'+k+'" data-k="'+k+'" placeholder="Escreva ou grave aqui embaixo">'+esc(r(k))+'</textarea></label>';
 const ops=(k,l,o={})=>'<div class="ops '+(o.d?'d':'')+(o.junto?' junto':'')+'">'+l.map(x=>{const[a,b]=x.split('|');return '<button type="button" class="op '+(o.rm===a?'r':'')+'" data-o="'+k+'" data-v="'+esc(a)+'" aria-pressed="'+(r(k)===a)+'">'+esc(a)+(b?(o.junto?' · '+b:'<small>'+b+'</small>'):'')+'</button>'}).join('')+'</div>';
@@ -488,7 +501,8 @@ function pe(p){const o=ok(p),tt=(a,x,n)=>'<button type="button" class="btn pri '
 function desenha(topo){const c=$('#corpo'),oc=E.tela==='ficha',y=c.scrollTop;let p=null;
   ['#ferr','#prog','#fx2'].forEach(s=>$(s).hidden=!oc);$('#barra').hidden=!oc;
   $('#cx').hidden=!oc||!!E.env;R.querySelectorAll('#ferr button').forEach(b=>b.hidden=!!E.teste&&b.dataset.f!=='gravar');$('#ferr').style.gridTemplateColumns=E.teste?'1fr':'';
-  if(E.tela==='salvo'){const s=E.salvo;$('#fx1').textContent='Ocorrência salva';c.innerHTML='<div class="bom">✔ Ocorrência salva no celular. Ela será enviada sozinha quando houver sinal.</div><div class="bloco"><div class="lst">'+s.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div></div><div class="bloco"><h2>Falta fechar no site</h2><p>No site, confira os áudios transcritos, assine e feche a ficha. Sem isso não dá para passar o plantão.</p></div>'+(MODO_DEMO?'<div class="demo">Página de teste: nada foi enviado. A fila de envio entra na próxima parte.</div>':'')+'<button type="button" class="btn pri" data-a="inicio">Voltar ao início</button>'}
+  if(E.tela==='salvo'){const s=E.salvo;$('#fx1').textContent='Ocorrência salva';c.innerHTML='<div class="bom">✔ Ocorrência salva no celular.<br><span id="stenv" role="status">'+esc(textoEnvio(E.salvoId))+'</span></div><div class="bloco"><div class="lst">'+s.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div></div><div class="bloco"><h2>Falta fechar no site</h2><p>No site, confira os áudios transcritos, assine e feche a ficha. Sem isso não dá para passar o plantão.</p></div>'+(MODO_DEMO?'<div class="demo">Página de teste: o envio é simulado, nada sai do celular.</div>':'')+'<button type="button" class="btn secu" data-a="verfila">Ver fila de envio</button><button type="button" class="btn pri" data-a="inicio">Voltar ao início</button>'}
+  else if(E.tela==='abre'){$('#fx1').textContent='Corrigir ocorrência';c.innerHTML='<button type="button" class="voltar" data-a="inicio">‹ Voltar à fila</button><h1>Abrir para corrigir</h1><p class="sub">A ficha tem dados de saúde. Para abrir, digite a sua matrícula e a sua senha.</p>'+(aviso?'<div class="erro" role="alert">'+esc(aviso)+'</div>':'')+(MODO_DEMO?'<div class="demo">Página de teste: matrícula 900001 e senha 246810.</div>':'')+'<div class="bloco">'+campo('edmat','Matrícula','numeric')+'<p class="sub" id="ednome" role="status"></p><label class="c" for="edpin">Senha pessoal<input id="edpin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" data-num="1"></label></div><div class="erro" id="ederr" role="alert" hidden></div><div class="guia">Enquanto a ficha estiver em correção, ela não é enviada. Salve de novo no fim.</div><button type="button" class="btn pri" data-a="abreed">Abrir a ficha</button>'}
   else if(!oc){$('#fx1').textContent='Nova ocorrência';c.innerHTML='<button type="button" class="voltar" data-a="inicio">‹ Voltar ao início</button><h1>Tipo de ocorrência</h1><div class="ops"><button type="button" class="op" data-a="comeca" style="min-height:96px;font-size:23px">Emergência médica<small>Abre o guia de atendimento</small></button><button type="button" class="op" disabled style="min-height:96px;font-size:23px">Incêndio<small>Ficha ainda não feita</small></button></div><p class="sub">Ao tocar, o app já marca a hora do acionamento. Dá para corrigir depois.</p>'}
   else{const L=passos();let i=L.findIndex(x=>x.id===E.id);if(i<0){i=L.findIndex(x=>!ok(x));if(i<0)i=0;E.id=L[i].id}p=L[i];
     $('#fx1').textContent=(pcr()&&p.sec===FORA?'PCR · ':'')+p.sec;$('#prog i').style.width=Math.round(100*(i+1)/L.length)+'%';
@@ -505,13 +519,15 @@ function abre(q){paraCam();folha=q;const f=document.createElement('div');f.class
   if(q==='ficha')f.innerHTML='<div role="dialog" aria-label="Ficha completa" class="cheia"><div class="cabf"><h1>Ficha completa</h1><button type="button" class="btn secu mini" data-a="fecha">Fechar ficha</button></div>'+relato()+'<button type="button" class="btn secu" data-a="fecha">Fechar ficha</button></div>';
   if(q.startsWith('amp:'))f.innerHTML='<div role="dialog" aria-label="Foto ampliada"><h1>Foto de quem assinou</h1><img alt="Rosto de quem assinou" style="width:100%;border-radius:12px" src="'+url(E.ass[q.slice(4)].r)+'">'+x+'</div>';
   if(q==='cam'){const p=passos().find(y=>y.id===E.id);f.innerHTML='<div role="dialog" aria-label="Câmera"><h1>'+(FO==='ass'?'Foto do rosto de quem assina':'Foto: '+esc(p.q))+'</h1><div class="cam"><video id="vid" playsinline muted autoplay></video></div><div class="erro" id="cerr" role="alert" hidden></div>'+(FO==='ass'?'<p id="conta" role="status" style="text-align:center;font-weight:700;font-size:20px">Abrindo a câmera…</p><button type="button" class="btn secu" data-a="fecha">Cancelar</button>':'<button type="button" class="disparo" data-a="bate" aria-label="Bater foto" disabled></button><div class="g2"><button type="button" class="btn lin" data-a="vira">Virar câmera</button><button type="button" class="btn secu" data-a="fecha">Cancelar</button></div>')+'</div>'}
+  if(q==='muda'){const c=conteudo(MUD.l),n=(x,s,pl)=>x?[x+' '+(x>1?pl:s)]:[],w=[...n(c.r.length,'pergunta respondida','perguntas respondidas'),...n(c.na,'áudio','áudios'),...n(c.f.length,'foto','fotos'),...n(c.s.length,'assinatura','assinaturas')];
+    f.innerHTML='<div role="dialog" aria-label="Mudar a resposta"><h1>Mudar para "'+esc(MUD.v)+'"?</h1><div class="erro">Você vai perder toda a descrição, todos os áudios e todas as fotos de: '+esc([...new Set(MUD.l.filter(p=>conteudo([p]).tem).map(p=>p.n))].join(', '))+'.</div><p><b>Vai ser apagado:</b> '+w.join(', ')+'. Não dá para recuperar.</p><button type="button" class="btn secu" data-a="fecha">Não mudar</button><button type="button" class="btn perigo" data-a="mudasim">Mudar e perder tudo isso</button></div>'}
   if(q==='salvar'){const n=passos().filter(y=>y.k!=='fim'&&!ok(y)).length;f.innerHTML='<div role="dialog" aria-label="Salvar com itens sem resposta"><h1>Salvar com '+n+(n>1?' itens':' item')+' sem resposta?</h1><p>'+(n>1?'Eles vão':'Ele vai')+' como "pulado" e '+(n>1?'poderão ser completados':'poderá ser completado')+' no site.</p><button type="button" class="btn secu" data-a="fecha">Voltar e completar</button><button type="button" class="btn pri" data-a="salvasim">Salvar assim mesmo</button></div>'}
   if(q==='recusa')f.innerHTML='<div role="dialog" aria-label="Termo de recusa"><h1>Abrir o termo de recusa?</h1><p>A ficha de atendimento sai da tela e só o termo de recusa será preenchido. Dá para voltar.</p><button type="button" class="btn perigo" data-a="recusasim">Abrir o termo</button>'+x+'</div>';
   $('#folha')?.remove();$('#fone').append(f);f.querySelector('button:not(:disabled)').focus();pintaRec();if(q==='cam')abreCam()}
 const fecha=()=>{paraCam();folha='';$('#folha')?.remove()};
 const A={async cancelales(){await recFim();if(!LD)return;if(!E.les.some(l=>l.u===LD.u))tiraLes(LD.u);LD=null;fecha();desenha()},
   async salvales(){await recFim();if(!LD)return;if(!LD.tx.trim()&&!audL(LD.u).length){$('#ler').hidden=false;return}LD.tx=LD.tx.trim();const n=E.les.findIndex(l=>l.u===LD.u);n<0?E.les.push(LD):E.les[n]=LD;audL(LD.u).forEach(g=>g.q=DC[LD.tp]+' · '+LD.reg);delete E.R.reav;delete E.P.dcap;LD=null;fecha();desenha()},
-  inicio(){sair()},comeca(){E=novo();E.app=VERSAO_APP;E.id_app='F-'+uid();E.contrato=S.contrato||((CFG&&CFG.contratos[0])||{}).id||'';E.ini=Date.now();E.tela='ficha';E.H[0]=hm();E.R.data=dia();desenha(1)},volta(){vai(-1)},
+  inicio(){if(E.tela==='abre')VOLTA='fila';sair()},comeca(){E=novo();E.app=VERSAO_APP;E.id_app='F-'+uid();E.contrato=S.contrato||((CFG&&CFG.contratos[0])||{}).id||'';E.ini=Date.now();E.tela='ficha';E.H[0]=hm();E.R.data=dia();desenha(1)},volta(){vai(-1)},
   pula(){E.P[E.id]=1;vai(1)},prox(){const p=passos().find(x=>x.id===E.id);if(p.k==='aviso')E.R[p.id]='Lido';if(!ok(p)){aviso=p.falta||(p.k==='op'&&r(p.id)&&descreve(p)===1?'Escreva ou grave a descrição.':'Responda este item ou toque em Pular.');desenha(1);return}delete E.P[p.id];vai(1)},ciente(){E.R[E.id]='Lido';vai(1)},choqok(){E.R.choqok=1;vai(1)},
   recusa(){abre('recusa')},recusasim(){fecha();E.recusa=1;E.id='recusa';desenha(1)},desrecusa(){E.recusa=0;E.id='faixa';desenha(1)},fecha,
   reass(){const p=passos().find(x=>x.id===E.id),q=E.ass[p.pre];if(q){apagaArq(q.a);if(q.r)apagaArq(q.r)}delete E.ass[p.pre];desenha()},
@@ -520,7 +536,7 @@ const A={async cancelales(){await recFim();if(!LD)return;if(!E.les.some(l=>l.u==
     const f=(p.cs||[]).find(c=>!t(c[0]));if(f){m('Falta preencher: '+f[1]+'.');return}if(!CV||!CV.usou){m('Assine no quadro antes de validar.');return}if(p.modo==='sem'&&!SF){m('Neste teste, toque primeiro no botão vermelho e depois em Validar.');return}
     await recFim();AI=await CV.imagem();LOC=onde();if(SF){fechaAss(p,null);return}FO='ass';LADO='user';abre('cam')},
   maisequip(){E.R.equip=[...(r('equip')?.length?r('equip'):['']),''];desenha();[...R.querySelectorAll('[data-qq]')].pop().focus()},
-  maisbomb(){E.R.bomb=[...(r('bomb')?.length?r('bomb'):['']),''];desenha();[...R.querySelectorAll('[data-bb]')].pop().focus()},verficha(){abre('ficha')},tenvia(){enviaTeste()},salva(){salvaFicha()},salvasim(){fecha();gravaFicha()},tsai(){sair()}};
+  maisbomb(){E.R.bomb=[...(r('bomb')?.length?r('bomb'):['']),''];desenha();[...R.querySelectorAll('[data-bb]')].pop().focus()},verficha(){abre('ficha')},tenvia(){enviaTeste()},mudasim(){const m=MUD;MUD=null;fecha();if(m){limpaPerg(m.l);marca(m.k,m.v)}},abreed(){abreEdicao()},verfila(){VOLTA='fila';sair()},salva(){salvaFicha()},salvasim(){fecha();gravaFicha()},tsai(){sair()}};
 R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const m=e.target.closest('[data-mapa]');if(m)tocou(m,e,e.target.closest('[data-reg]'));else if(e.target.id==='folha')folha==='les'?A.cancelales():fecha();return}const d=b.dataset;
   if(b.id==='cx'){sair();return}
   /* gravando a resposta e tocou em Próximo ou numa etapa: guarda o áudio primeiro, depois segue */
@@ -534,14 +550,15 @@ R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const m
   if(d.f){abre(d.f);return}
   if(d.ir){E.rev=1;E.id=d.ir;desenha(1);return}if(d.ir2){fecha();E.rev=0;E.id=d.ir2;desenha(1);return}
   if(d.hm){E.H[d.hm]=hm();if(folha)abre('hor');desenha();return}
-  if(d.o){const p=passos().find(x=>x.id===E.id);E.R[d.o]=d.v;delete E.P[E.id];desenha();semDescricao(p);
-    if((d.v==='Sem prescrição'||d.o==='reav'||(p.k==='op'&&(d.o===p.id||d.o==='pexpr')))&&ok(passos().find(x=>x.id===E.id))&&!(p.ext&&p.ext[d.v])&&!(d.o===p.id&&p.ext2&&p.ext2[d.v])){const id=E.id;setTimeout(()=>{if(E.id===id&&E.tela==='ficha'&&!folha)vai(1)},260)}
-    else{const f=$('#corpo textarea,#corpo input:not([type=checkbox])');if(f&&p.k==='op')f.scrollIntoView({block:'center'})}return}
+  if(d.o){escolhe(d.o,d.v);return}
   if(d.c){const n=Math.max(d.c==='nvit'?1:0,(num(d.c)||0)+Number(d.n));if(d.c!=='nvit'){const l=E.R[d.c+'h']||=[];d.n>0?l.push(hm()):l.pop();E.R.choqok=1}E.R[d.c]=n;desenha();return}
   if(d.qx){E.R.equip.splice(d.qx,1);if(!E.R.equip.includes('Outros'))delete E.R.equipout;desenha();semDescricao(passos().find(y=>y.id===E.id));return}
   if(d.bx){E.R.bomb.splice(d.bx,1);desenha();return}
   if(d.mais){E.R[d.mais]=(r(d.mais)||1)+1;desenha()}});
-const mexeu=e=>{const x=e.target,d=x.dataset;if(d.bb){const B=r('bomb')||[''];B[d.bb]=x.value;E.R.bomb=B;desenha();return}if(d.qq){const Q=r('equip')?.length?r('equip'):[''];Q[d.qq]=x.value;E.R.equip=Q;if(!Q.includes('Outros'))delete E.R.equipout;delete E.P[E.id];desenha();semDescricao(passos().find(y=>y.id===E.id));if(x.value==='Outros')$('#c_equipout')?.focus();return}if(LD&&x.id==='ltx'){LD.tx=x.value;return}if(LD&&x.id==='ltp'){if(LD.tp!==x.value){LD.tp=x.value;abre('les');$('#ltx')?.focus({preventScroll:true})}return}if(d.num&&/\D/.test(x.value))x.value=x.value.replace(/\D/g,'');if(x.id==='pin'){PIN=x.value;return}if(x.id==='decl'){DECL=x.checked;return}if(d.k){E.R[d.k]=x.value;const m=/^tr(\d+)_fc$/.exec(d.k);if(m&&x.value&&!t('tr'+m[1]+'_h')){E.R['tr'+m[1]+'_h']=hm();$('#c_tr'+m[1]+'_h').value=hm()}
+function marca(k0,v0){const p=passos().find(x=>x.id===E.id);E.R[k0]=v0;delete E.P[E.id];desenha();semDescricao(p);
+    if((v0==='Sem prescrição'||k0==='reav'||(p.k==='op'&&(k0===p.id||k0==='pexpr')))&&ok(passos().find(x=>x.id===E.id))&&!(p.ext&&p.ext[v0])&&!(k0===p.id&&p.ext2&&p.ext2[v0])){const id=E.id;setTimeout(()=>{if(E.id===id&&E.tela==='ficha'&&!folha)vai(1)},260)}
+    else{const f=$('#corpo textarea,#corpo input:not([type=checkbox])');if(f&&p.k==='op')f.scrollIntoView({block:'center'})}}
+const mexeu=e=>{const x=e.target,d=x.dataset;if(d.bb){const B=r('bomb')||[''];B[d.bb]=x.value;E.R.bomb=B;desenha();return}if(d.qq){const Q=r('equip')?.length?r('equip'):[''];Q[d.qq]=x.value;E.R.equip=Q;if(!Q.includes('Outros'))delete E.R.equipout;delete E.P[E.id];desenha();semDescricao(passos().find(y=>y.id===E.id));if(x.value==='Outros')$('#c_equipout')?.focus();return}if(LD&&x.id==='ltx'){LD.tx=x.value;return}if(LD&&x.id==='ltp'){if(LD.tp!==x.value){LD.tp=x.value;abre('les');$('#ltx')?.focus({preventScroll:true})}return}if(d.num&&/\D/.test(x.value))x.value=x.value.replace(/\D/g,'');if(x.id==='pin'){PIN=x.value;return}if(x.id==='decl'){DECL=x.checked;return}if(d.k){E.R[d.k]=x.value;if(d.k==='edmat'){const f=quemE('edmat');$('#ednome').textContent=f?f.nome:x.value.length===6?'Matrícula não encontrada neste contrato.':'';return}const m=/^tr(\d+)_fc$/.exec(d.k);if(m&&x.value&&!t('tr'+m[1]+'_h')){E.R['tr'+m[1]+'_h']=hm();$('#c_tr'+m[1]+'_h').value=hm()}
     const p=passos().find(y=>y.id===E.id);if(d.re||x.tagName==='SELECT'&&['vtipo','despsel'].includes(d.k)){desenha();return}if(p){pe(p);vivos(p)}guarda()}
   if(d.h!=null){E.H[d.h]=x.value;guarda();if(E.tela==='ficha')pe(passos().find(y=>y.id===E.id))}};
 R.addEventListener('input',mexeu);R.addEventListener('change',e=>{if(e.target.id==='c_pas'||e.target.id==='c_fr'){if(E.id==='rts')desenha()}});
@@ -559,7 +576,7 @@ function tiraLes(u){E.grav.filter(g=>g.les===u).forEach(g=>apagaArq(g.a));E.grav
 const usados=(F=E)=>[...F.grav.map(g=>g.a),...F.fotos.map(f=>f.a),...Object.values(F.ass).flatMap(x=>[x.a,x.r])].filter(Boolean);
 /* Ao abrir: carrega os arquivos da ficha e apaga sobras de ficha que não existe mais (a fila da etapa 3 fica de fora) */
 async function carregaArqs(){let l=[],fila=[];try{l=await op2('readonly',s=>s.getAll())||[];fila=await new Promise((ok,ruim)=>{const q=bd.transaction('fila').objectStore('fila').getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>ruim(q.error)})}catch(e){return}
-  const u=new Set([...usados(),...(TE?usados(TE):[])]),naFila=new Set(fila.map(x=>x.id));for(const x of l){if(u.has(x.id))LINK[x.id]=URL.createObjectURL(new Blob([x.dados],{type:x.mime}));else if(!naFila.has(x.ficha))await apagaArq(x.id)}}
+  const u=new Set([...usados(),...(TE?usados(TE):[])]),naFila=new Set(fila.filter(x=>x.situacao!=='enviada').map(x=>x.id));for(const x of l){if(u.has(x.id))LINK[x.id]=URL.createObjectURL(new Blob([x.dados],{type:x.mime}));else if(!naFila.has(x.ficha))await apagaArq(x.id)}}
 let RT=0;function recado(x,ms=3200){const b=$('#recado');b.textContent=x;b.hidden=false;clearTimeout(RT);RT=setTimeout(()=>{b.hidden=true},ms)}
 const hms=()=>new Date().toTimeString().slice(0,8);
 
@@ -705,12 +722,51 @@ async function salvaFicha(){if(SALV)return;await recFim();if(E.id!=='fim')return
 /* Rascunho e fila mudam juntos, numa gravação só: ou a ficha entra na fila, ou continua como rascunho */
 async function gravaFicha(){if(SALV||!FS)return;const f=FS,F=E;SALV=1;if(gravando)await gravando;
   try{semLocal(F);const dados=montaDados(f),so=soltos(),fora=[...so.grav.map(g=>g.a),...so.ass.flatMap(k=>[F.ass[k].a,F.ass[k].r])].filter(Boolean);
-    const G=JSON.parse(JSON.stringify(F));G.grav=F.grav.filter(g=>!so.grav.includes(g));so.ass.forEach(k=>delete G.ass[k]);G.tela='ficha';G.id='fim';G.rev=0;
-    await new Promise((ok,ruim)=>{const x=bd.transaction(['fila','rascunho'],'readwrite',{durability:'strict'});x.objectStore('fila').put({id:G.id_app,criado_em:dados.registrado_em,situacao:'aguardando',matricula:dados.registrado_matricula,nome:f.nome,ficha:G,dados});x.objectStore('rascunho').delete('atual');x.oncomplete=ok;x.onerror=x.onabort=()=>ruim(x.error)});
+    const G=JSON.parse(JSON.stringify(F));G.grav=F.grav.filter(g=>!so.grav.includes(g));so.ass.forEach(k=>delete G.ass[k]);G.tela='ficha';G.id='fim';G.rev=0;delete G.edita;const ant=F.edita?await umaFila(F.id_app):null;
+    await new Promise((ok,ruim)=>{const x=bd.transaction(['fila','rascunho'],'readwrite',{durability:'strict'});x.objectStore('fila').put({id:G.id_app,criado_em:ant?ant.criado_em:dados.registrado_em,hora:dados.comum.data.split('-').reverse().slice(0,2).join('/')+' '+dados.comum.hora,contrato:G.contrato,idos:[],situacao:'aguardando',matricula:dados.registrado_matricula,nome:f.nome,ficha:G,dados});if(!F.edita)x.objectStore('rascunho').delete('atual');x.oncomplete=ok;x.onerror=x.onabort=()=>ruim(x.error)});
     calaAudio();for(const y of fora)await apagaArq(y);usados(G).forEach(y=>{if(LINK[y]){URL.revokeObjectURL(LINK[y]);delete LINK[y]}});
     const q=x=>dados.arquivos.filter(y=>y.tipo===x).length,na=new Set(G.grav.map(g=>g.gr||g.a)).size;
-    PIN='';DECL=false;FS=null;SALV=0;E=novo();E.tela='salvo';E.salvo=[['Registrada por',f.nome],['Salva em',new Date().toLocaleString('pt-BR').slice(0,17)],['Acionamento',dados.comum.data.split('-').reverse().join('/')+' '+dados.comum.hora],['Áudios',na],['Fotos',q('foto')],['Assinaturas',q('assinatura')],['Itens pulados',dados.pulados.length]];desenha(1)}
+    PIN='';DECL=false;FS=null;SALV=0;E=novo();E.tela='salvo';E.salvoId=G.id_app;E.salvo=[['Registrada por',f.nome],['Salva em',new Date().toLocaleString('pt-BR').slice(0,17)],['Acionamento',dados.comum.data.split('-').reverse().join('/')+' '+dados.comum.hora],['Áudios',na],['Fotos',q('foto')],['Assinaturas',q('assinatura')],['Itens pulados',dados.pulados.length]];await avisa();desenha(1);enviaOc()}
   catch(x){SALV=0;if(E===F&&!caixa.hidden){desenha();erroFim('A ficha NÃO foi salva. Ela continua neste celular como rascunho. Verifique o espaço do celular e tente de novo.')}}}
+
+/* ===== Fila das ocorrências (etapa 3C) =====
+   aguardando → enviando (travada: o site grava a ficha só uma vez) → enviada (o conteúdo sai do celular).
+   editando = em correção, não é enviada. recusada = o site não aceitou; abre de novo para corrigir. */
+const opF=(modo,fn)=>new Promise((ok,ruim)=>{if(!bd)return ruim(new Error('sem banco'));try{const x=bd.transaction('fila',modo,modo==='readwrite'?{durability:'strict'}:undefined),q=fn(x.objectStore('fila'));x.oncomplete=()=>ok(q&&q.result);x.onerror=x.onabort=()=>ruim(x.error)}catch(e){ruim(e)}});
+const umaFila=id=>opF('readonly',s=>s.get(id));
+/* Lê, confere e muda numa transação só: correção e envio nunca pegam a mesma ficha ao mesmo tempo */
+const mudaFila=(id,fn)=>new Promise((ok,ruim)=>{let v=null;const x=bd.transaction('fila','readwrite',{durability:'strict'}),s=x.objectStore('fila'),q=s.get(id);q.onsuccess=()=>{v=q.result?fn(q.result):null;if(v)s.put(v)};x.oncomplete=()=>ok(v);x.onerror=x.onabort=()=>ruim(x.error)});
+let RES=[],EVO=0,VOLTA='';
+const PENDE=['aguardando','enviando','editando','recusada'];
+/* Resumo para as telas do app: sem nome de vítima nem dado de saúde */
+async function avisa(){try{RES=(await opF('readonly',s=>s.getAll())||[]).map(x=>({id:x.id,hora:x.hora||(x.dados?x.dados.comum.data.split('-').reverse().slice(0,2).join('/')+' '+x.dados.comum.hora:''),nome:x.nome,situacao:x.situacao,codigo:x.codigo||'',motivo:x.motivo||'',enviado_em:x.enviado_em||'',criado_em:x.criado_em,feitos:(x.idos||[]).length,total:x.dados?x.dados.arquivos.length:0})).sort((p,q)=>q.criado_em.localeCompare(p.criado_em))}catch(e){}
+  const s=$('#stenv');if(s&&E.salvoId)s.textContent=textoEnvio(E.salvoId);if(window.ocMudou)window.ocMudou()}
+function textoEnvio(id){const x=RES.find(y=>y.id===id);if(!x)return '';return x.situacao==='enviada'?'Enviada'+(x.codigo?' · '+x.codigo:'')+'. Daqui em diante, as correções são no site.':x.situacao==='enviando'?(x.codigo&&x.total?'Enviando arquivos: '+x.feitos+' de '+x.total+'…':'Enviando a ficha…'):x.situacao==='recusada'?'O site não aceitou: '+x.motivo+'. Abra na fila para corrigir.':navigator.onLine?'Vai ser enviada agora.':'Sem internet agora. Ela será enviada sozinha quando houver sinal.'}
+async function enviaOc(){if(EVO||!bd||!navigator.onLine||!MODO_DEMO)return;EVO=1;   // etapa 4: ligar no receptor
+  try{const l=(await opF('readonly',s=>s.getAll())||[]).filter(x=>x.situacao==='aguardando'||x.situacao==='enviando').sort((p,q)=>p.criado_em.localeCompare(q.criado_em));
+    for(const y of l){if(!navigator.onLine)break;const x=await mudaFila(y.id,z=>z.situacao==='aguardando'||z.situacao==='enviando'?Object.assign(z,{situacao:'enviando',travada_em:z.travada_em||new Date().toISOString(),idos:z.idos||[]}):null);if(!x)continue;await avisa();
+      try{if(!x.codigo){const j=await mandaFicha(x.dados);x.codigo=j.codigo;await opF('readwrite',s=>s.put(x));await avisa()}
+        for(const q of x.dados.arquivos){if(x.idos.includes(q.id_app))continue;const d=await leArq(q.id_app);if(d)await mandaArq(d,q,x);else (x.faltou||=[]).push(q.id_app);x.idos.push(q.id_app);await opF('readwrite',s=>s.put(x));await avisa()}
+        /* chegou tudo: fica só o registro do envio; ficha, áudios, fotos e assinaturas saem do celular */
+        const ids=(await op2('readonly',s=>s.getAll())||[]).filter(z=>z.ficha===x.id).map(z=>z.id);
+        await opF('readwrite',s=>s.put({id:x.id,criado_em:x.criado_em,hora:x.hora||(x.dados.comum.data.split('-').reverse().slice(0,2).join('/')+' '+x.dados.comum.hora),matricula:x.matricula,nome:x.nome,situacao:'enviada',codigo:x.codigo,enviado_em:new Date().toISOString(),...(x.faltou?{faltou:x.faltou}:{})}));for(const z of ids)await apagaArq(z);await avisa()}
+      catch(e){if(e&&e.recusa&&!x.codigo){await mudaFila(x.id,z=>Object.assign(z,{situacao:'recusada',motivo:e.recusa}));await avisa();continue}break}}}
+  catch(e){}finally{EVO=0}}
+/* Simulação da página de teste. Na etapa 4 estas duas chamam o receptor. */
+const ESPV=window.TESTE_RAPIDO?150:1200,simula=async()=>{await new Promise(k=>setTimeout(k,ESPV));if(!navigator.onLine)throw new Error('sem sinal')};
+async function mandaFicha(){await simula();if(window.TESTE_RECUSA)throw {recusa:window.TESTE_RECUSA};return {codigo:'código SVV26-TESTE'}}
+async function mandaArq(){await simula()}
+setInterval(()=>{if(RES.some(x=>x.situacao==='aguardando'||x.situacao==='enviando'))enviaOc()},30000);
+let EDN=0;
+async function abreEdicao(){if(EDN)return;const m=x=>{const e=$('#ederr');if(e){e.textContent=x;e.hidden=false}},pin=$('#edpin').value,id=E.abre;let f=quemE('edmat');
+  if(!f){m('Digite a sua matrícula de 6 números.');return}if(pin.length!==6){m('Digite a sua senha de 6 números.');return}EDN=1;
+  try{f=await confereSenha('edmat',pin,()=>{const c=$('#edpin');if(c)c.value=''});
+    const x=await mudaFila(id,z=>['aguardando','recusada','editando'].includes(z.situacao)?Object.assign(z,{situacao:'editando'}):null);if(!x)throw {txt:'O envio desta ficha já começou. Agora as correções são feitas no site.'};
+    if(E.abre!==id||caixa.hidden)return;
+    const G=Object.assign(novo(),x.ficha);G.edita=1;G.tela='ficha';G.id='fim';G.rev=0;G.R.regmat=String(f.matricula);
+    for(const y of usados(G)){const d=await leArq(y);if(d)LINK[y]=URL.createObjectURL(new Blob([d.dados],{type:d.mime}))}
+    E=G;PIN=pin;DECL=false;aviso=x.motivo?'O site não aceitou esta ficha: '+x.motivo+'.':'';await avisa();desenha(1)}
+  catch(x){m(x&&x.txt||'Não foi possível abrir a ficha. Tente de novo.')}finally{EDN=0}}
 
 /* ===== Envio do teste de mídia ===== */
 
@@ -744,12 +800,16 @@ let relogio = 0;
 function mostra() { const l = document.getElementById("logo"); if (l) R.querySelector(".topo img").src = l.src;
   if (!caixa.isConnected) document.body.append(caixa); caixa.hidden = false; document.body.style.overflow = "hidden";
   clearInterval(relogio); relogio = setInterval(pinta, 1000); desenha(1); marcaErro(bdErro); }
-async function sair() { if (ENVT || SALV) return; PIN = ''; DECL = false; await recFim(); calaAudio(); soltaMic(); LD = null; fecha(); clearInterval(relogio); if (gravando) await gravando; if (E.teste) { TE = E.ini ? E : null; E = FG || novo(); FG = null; } caixa.hidden = true; document.body.style.overflow = ""; telaPorta(); }
+async function sair() { if (ENVT || SALV) return; PIN = ''; DECL = false; await recFim(); calaAudio(); soltaMic(); LD = null; fecha(); clearInterval(relogio); if (gravando) await gravando; if (E.edita) usados(E).forEach(y => { if (LINK[y]) { URL.revokeObjectURL(LINK[y]); delete LINK[y]; } }); if (E.teste) TE = E.ini ? E : null; if (FG) { E = FG; FG = null; } else if (!E.ini) E = novo(); caixa.hidden = true; document.body.style.overflow = ""; const v = VOLTA; VOLTA = ""; if (v === "fila") telaFila(); else telaPorta(); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { if (REC) diag("a página foi para o fundo"); recFim().then(soltaMic); calaAudio(); guarda(); } });
 return {
   aberta: () => !caixa.hidden,
   emAndamento: () => E.ini || 0,
-  async carregar() { await abrirBanco(); try { const g = await op1("readonly", s => s.get("atual")); if (g && g.v === 1 && g.ini) E = Object.assign(novo(), g); const m = await op1("readonly", s => s.get("midia")); if (m && m.v === 1 && m.ini) TE = Object.assign(novo(), m); } catch (e) {} for (const F of [E, TE]) if (F) semLocal(F); MOK = await cfgLer("midia_ok"); await carregaArqs(); },
+  async carregar() { await abrirBanco(); try { const g = await op1("readonly", s => s.get("atual")); if (g && g.v === 1 && g.ini) E = Object.assign(novo(), g); const m = await op1("readonly", s => s.get("midia")); if (m && m.v === 1 && m.ini) TE = Object.assign(novo(), m); } catch (e) {} for (const F of [E, TE]) if (F) semLocal(F); MOK = await cfgLer("midia_ok"); await carregaArqs(); try { const lim = new Date(Date.now() - 30 * 864e5).toISOString(); for (const x of await opF("readonly", s => s.getAll()) || []) if (x.situacao === "enviada" && x.enviado_em < lim) await opF("readwrite", s => s.delete(x.id)); } catch (e) {} await avisa(); },
+  resumo: () => RES,
+  pendentes: () => RES.filter(x => PENDE.includes(x.situacao)).length,
+  textoEnvio, enviar: enviaOc,
+  editar(id) { if (E.teste || E.edita) return; FG = E; E = novo(); E.tela = "abre"; E.abre = id; E.contrato = S.contrato || ((CFG && CFG.contratos[0]) || {}).id || ""; mostra(); },
   testeOk: () => !!MOK,
   testeComecou: () => !!TE,
   testar() { if (E.teste) return; FG = E; if (TE) E = TE; else { E = novo(); E.teste = 1; E.app = VERSAO_APP; E.id_app = "T-" + uid(); E.contrato = S.contrato || ((CFG && CFG.contratos[0]) || {}).id || ""; E.ini = Date.now(); E.tela = "ficha"; E.id = "tini"; } mostra(); },
@@ -950,8 +1010,8 @@ function textoFaixa() {
 
 /* ===== Fila de envio ===== */
 async function atualizarChip() {
-  const f = (await filaListar()).filter(r => r.situacao !== "enviado"), n = f.length, rec = f.filter(r => r.recusado).length;
-  const c = $("#filaChip"); c.textContent = n ? n + " aguardando envio" + (rec ? " · " + rec + " com problema" : "") : "Fila vazia"; c.classList.toggle("tem", n > 0);
+  const f = (await filaListar()).filter(r => r.situacao !== "enviado"), n = f.length + OC.pendentes(), rec = f.filter(r => r.recusado).length + OC.resumo().filter(x => x.situacao === "recusada").length;
+  const c = $("#filaChip"); c.textContent = rec ? "⚠ " + rec + " com problema" : n ? n + " aguardando envio" : "Fila vazia"; c.classList.toggle("tem", n > 0);
   avisoFila(f);
 }
 /* 0.9.28: a fila nunca trava. Checklist recusado pelo sistema fica marcado com o motivo e o app segue para o próximo
@@ -968,6 +1028,7 @@ function avisoFila(pend) {
   t.before(el("div", { id: "avisoFila", style: "background:#FDE2E1;color:#8A1C14;border:2px solid #C0392B;border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:700;line-height:1.35" }, txt));
 }
 async function enviarFila() {
+  OC.enviar();   // 0.9.35: as ocorrências têm envio próprio e não seguram os checklists
   if (enviando) return; enviando = true;
   try {
     const pend = (await filaListar()).filter(r => r.situacao !== "enviado")
@@ -1319,8 +1380,9 @@ function telaPorta() {
     el("div", { style: "display:flex;gap:10px;margin-top:12px" }, el("button", { type: "button", class: "btn btn-sec", style: "flex:1", onclick: () => { pergunta.hidden = true; } }, "Não"),
       el("button", { type: "button", class: "btn", style: "flex:1;background:#C62828;color:#fff", onclick: async () => { if (await OC.descartar()) telaPorta(); else pergunta.firstChild.textContent = "Não foi possível apagar. Tente de novo."; } }, "Descartar")));
   const nomeC = (CFG.contratos.find(c => c.id === S.contrato) || {}).nome || "";
-  tela(MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 9. Nada é enviado. Não use dados de vítimas de verdade.") : null,
+  tela(MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 10. Nada é enviado. Não use dados de vítimas de verdade.") : null,
     el("div", { id: "porta" }, el("h1", {}, "O que você vai registrar?"), el("p", { class: "sub" }, nomeC)),
+    el("div", { id: "portaOc", style: "display:contents" }, blocoPortaOc()),
     ini ? el("div", { class: "bloco" }, el("h2", {}, "Ocorrência em andamento"), el("p", { class: "info", style: "margin:0" }, "Começou em " + horaLocal(ini) + ". Está guardada neste celular."),
       el("div", { style: "display:flex;gap:10px" }, el("button", { type: "button", class: "btn", style: "flex:1;background:#15803D;color:#fff", onclick: () => OC.abrir() }, "Continuar"),
         el("button", { type: "button", class: "btn", style: "flex:1;background:none;border:2px solid var(--nc);color:var(--nc)", onclick: () => { pergunta.hidden = false; } }, "Descartar")), pergunta) : null,
@@ -1367,7 +1429,7 @@ function telaInicio() {
     if (!MODO_DEMO && !temSenha(S.matricula)) { erro.replaceChildren("Você ainda não criou o seu acesso. Toque em ", el("strong", {}, "Criar meu acesso"), " e use o código que chegou no seu e-mail."); erro.hidden = false; return; }
     telaEscolha(); } }, "Continuar");
   tela(el("button", { class: "voltar", onclick: telaPorta }, "‹ Voltar ao início"),
-    MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 9. Nada é enviado. Não use dados de vítimas de verdade.") : null,
+    MODO_DEMO ? el("div", { class: "demo" }, "TESTE – VERSÃO 10. Nada é enviado. Não use dados de vítimas de verdade.") : null,
     el("div", {}, el("h1", {}, "Identificação"), el("p", { class: "sub" }, "Escolha o contrato, o seu nome e o turno em que está trabalhando.")),
     el("div", { class: "bloco" },
       el("div", {}, el("label", { class: "rot", for: "contrato" }, "Contrato"), selContrato),
@@ -1957,18 +2019,37 @@ function telaEnviado(p, aviso) {
     el("button", { class: "btn btn-sec", onclick: telaFila }, "Ver fila de envio"));
 }
 
+/* 0.9.35: ocorrências na fila. Só dá para corrigir antes do primeiro envio (ou se o site não aceitou). Sem dado de saúde na lista. */
+function blocoFilaOc() {
+  const l = OC.resumo().slice(0, 20); if (!l.length) return null;
+  const nome = { aguardando: "Aguardando", enviando: "Enviando", enviada: "Enviada", editando: "Em correção", recusada: "Não aceita" };
+  return el("div", { class: "bloco" }, el("h2", {}, "Ocorrências"), l.map(x => el("div", { class: "fila-item", style: "flex-wrap:wrap" },
+    el("span", { style: "flex:1 1 180px" }, "Ocorrência · " + x.hora, el("br"), el("span", { class: "info" }, x.nome), el("span", { class: "info", style: "display:block" + (x.situacao === "recusada" || x.situacao === "editando" ? ";color:var(--nc);font-weight:600" : "") }, x.situacao === "editando" ? "Falta salvar de novo. Enquanto isso, ela não é enviada." : OC.textoEnvio(x.id))),
+    el("span", { class: "tag " + (x.situacao === "enviada" ? "env" : "esp"), style: "align-self:flex-start" + (x.situacao === "recusada" || x.situacao === "editando" ? ";background:var(--nc-bg);color:var(--nc)" : "") }, nome[x.situacao]),
+    ["aguardando", "recusada", "editando"].includes(x.situacao) ? el("button", { type: "button", class: "btn btn-sec", style: "flex:1 1 100%;min-height:48px;padding:10px;font-size:16px", onclick: () => OC.editar(x.id) }, x.situacao === "editando" ? "Continuar a correção" : "Abrir e corrigir") : null)));
+}
+window.ocMudou = () => { atualizarChip(); const f = document.getElementById("filaOc"); if (f) f.replaceChildren(...[blocoFilaOc()].filter(Boolean)); const p = document.getElementById("portaOc"); if (p) p.replaceChildren(...[blocoPortaOc()].filter(Boolean)); };
+window.addEventListener("offline", () => window.ocMudou()); window.addEventListener("online", () => window.ocMudou());
+/* Na entrada: lembra o que ainda não saiu do celular */
+function blocoPortaOc() {
+  const p = OC.resumo().filter(x => x.situacao !== "enviada"); if (!p.length) return null; const ruim = p.some(x => x.situacao === "editando" || x.situacao === "recusada");
+  return el("div", { class: "bloco", style: ruim ? "border:2px solid var(--nc)" : null }, el("h2", {}, p.length + (p.length > 1 ? " ocorrências ainda não enviadas" : " ocorrência ainda não enviada")),
+    el("p", { class: "info", style: "margin:0" }, ruim ? "Há ficha que precisa de você: abra a fila, corrija e salve de novo." : "Será enviada sozinha quando houver sinal."), el("button", { type: "button", class: "btn btn-sec", onclick: telaFila }, "Ver fila de envio"));
+}
 async function telaFila() {
   barra();
   const f = (await filaListar()).sort((a, b) => b.criado_em.localeCompare(a.criado_em));
-  tela(el("button", { class: "voltar", onclick: () => CFG ? telaInicio() : telaAtivar() }, "‹ Início"),
-    el("div", {}, el("h1", {}, "Fila de envio"), el("p", { class: "sub" }, "Checklists salvos neste celular.")),
+  tela(el("button", { class: "voltar", onclick: () => CFG ? telaPorta() : telaAtivar() }, "‹ Início"),
+    el("div", {}, el("h1", {}, "Fila de envio"), el("p", { class: "sub" }, "Checklists e ocorrências salvos neste celular.")),
+    el("div", { id: "filaOc", style: "display:contents" }, blocoFilaOc()),
+    el("h2", {}, "Checklists"),
     el("div", { class: "bloco" }, f.length ? f.slice(0, 40).map(r => el("div", { class: "fila-item" },
       el("span", {}, r.resumo, el("br"), el("span", { class: "info" }, horaLocal(r.criado_em)),
       r.situacao !== "enviado" && r.recusado ? el("span", { style: "display:block;color:#8A1C14;font-weight:600;font-size:13px;margin-top:2px" }, "Não aceito: " + (r.motivo || "sem motivo") + ". Continua guardado e será tentado de novo.") : null),
       el("span", { class: "tag " + (r.situacao === "enviado" ? "env" : "esp"), style: r.situacao !== "enviado" && r.recusado ? "background:#FDE2E1;color:#8A1C14" : null }, r.situacao === "enviado" ? "Enviado" : r.recusado ? "Não aceito" : "Aguardando"))) :
       el("p", { class: "info", style: "margin:0" }, "Nenhum checklist salvo ainda.")),
     el("button", { class: "btn btn-pri", onclick: async () => { await enviarFila(); telaFila(); } }, "Enviar agora"),
-    el("button", { class: "btn btn-sec", onclick: () => CFG ? telaInicio() : telaAtivar() }, "‹ Voltar ao início"));   // 0.9.31 (gestão 10/12 20:15): botão grande para sair da fila sem fechar o app
+    el("button", { class: "btn btn-sec", onclick: () => CFG ? telaPorta() : telaAtivar() }, "‹ Voltar ao início"));   // 0.9.31 (gestão 10/12 20:15): botão grande para sair da fila sem fechar o app
 }
 
 /* ===== Início ===== */
