@@ -284,7 +284,7 @@ canvas{width:100%;height:170px;border:2px dashed var(--linha);border-radius:10px
 .cam{position:relative;background:#11151f;border-radius:14px;overflow:hidden}.cam video{width:100%;height:min(52vh,430px);object-fit:cover;display:block}
 .audios .bts{display:flex}.audios span,.lst span{min-width:0;overflow-wrap:anywhere}.recado{position:absolute;left:16px;right:16px;top:calc(98px + env(safe-area-inset-top,0px));z-index:20;background:#1F273F;color:#fff;border:1px solid #5B6B95;border-radius:12px;padding:13px 16px;font-weight:600;text-align:center}
 .disparo:disabled{opacity:.35}</style><div class="fone" id="fone"><header class="topo"><img alt="Brasil Gestão"><button class="cx" id="cx" type="button">Sair</button></header>
-  <div class="faixa"><span><b style="color:#FCE61A">TESTE COM ENVIO 1</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
+  <div class="faixa"><span><b style="color:#FCE61A">TESTE COM ENVIO 2</b> · <span id="fx1"></span></span><span id="fx2"></span></div>
   <div class="prog" id="prog"><i></i></div>
   <div class="recado" id="recado" role="status" hidden></div>
   <main class="corpo" id="corpo" tabindex="-1"></main>
@@ -326,10 +326,25 @@ const pcr=()=>pcrVA()||(naoFala()&&vaOK()&&r('sbvC')==='Ausente');
 const prior=()=>pcr()?'5.1':(r('prior')||'').slice(0,3);
 const metodo=()=>naoFala()?'Avaliação médica rápida':'Avaliação médica focada';
 const TX=(id,sec,n,q,o={})=>({id,sec,n,q,k:'txt',...o}),OP=(id,sec,n,q,ops,o={})=>({id,sec,n,q,k:'op',ops,...o});
+/* 6.1 Remoção (gestão 25/12): no shopping nem todo atendimento vai para o hospital. Na parada (cardíaca ou só respiratória) não se pergunta: é sempre remoção. */
+const respParada=()=>naoFala()&&vaOK()&&r('sbvB')==='Ausente'&&r('sbvC')==='OK';
+const perguntaRem=()=>prior()!=='5.1'&&!respParada();
+const semRem=()=>!E.teste&&!E.recusa&&perguntaRem()&&r('remocao')==='Não';
+const TRANSP='<div class="guia">Transporte a vítima para a ambulância. Reúna todo o material e equipamento.</div>';
+/* Sinais que pedem alerta antes de liberar a vítima sem remoção. Usa os mesmos limites dos sinais vitais do item 6 */
+function motivosAlerta(){const o=[],d=document.createElement('div');if(['pas','pad','fr','fc'].some(k=>num(k)==null))o.push('Sinais vitais incompletos');
+  d.innerHTML=alertas(num('fc'),num('pas'),num('pad'),num('fr'),null);const V={'FC':['fc',''],'FR':['fr',''],'PA sistólica':['pas',''],'PA diastólica':['pad','']};
+  [...d.querySelectorAll('span:not(.y)')].forEach(x=>{const n=x.textContent.slice(2);if(V[n])o.push(n+(x.textContent[0]==='▲'?' alta':' baixa')+' ('+num(V[n][0])+')')});
+  const a=r('avpu');if(naoFala())o.push('Vítima não responde');else if(a==='V'||a==='P')o.push('Status mental: '+(a==='V'?'Verbal':'Por dor'));
+  if(prior()==='5.3'&&r('tvit')==='Com trauma significativo')o.push('Trauma significativo');return o.join('; ')}
+const alertaPend=()=>{const m=motivosAlerta();return r('remocao')==='Não'&&m&&m!==r('remciente')?m:''};
+const regAlerta=(m,x)=>{E.R.remalerta=[...(r('remalerta')||[]),hm()+' · '+m+' · '+x]};
 function passos(){
   if(E.teste)return passosTeste();
+  /* Termo aberto na 6.1: o que já foi avaliado continua na ficha, antes do termo */
+  if(E.recusa===2){E.recusa=0;let F;try{F=passos().filter(p=>p.sec===FORA&&p.id!=='remocao')}finally{E.recusa=1}const T=passos();E.recusa=2;return F.concat(T)}
   const L=[],a=(...x)=>L.push(...x);
-  if(E.recusa){a({id:'recusa',sec:'Recusa',n:'Termo de recusa',q:'Termo de recusa de atendimento',k:'recusa'},{id:'assrv',sec:'Recusa',n:'Termo de recusa',q:'Assinatura de quem recusou o atendimento',k:'ass',pre:'rv'},{id:'test',sec:'Recusa',n:'Testemunha',q:'Testemunha',k:'campos',cs:[['testn','Nome da testemunha'],['testc','CPF da testemunha','numeric'],['testt','Telefone da testemunha','tel']],req:['testn']},{id:'assrt',sec:'Recusa',n:'Testemunha',q:'Assinatura da testemunha',k:'ass',pre:'rt'},ACI(),{id:'fim',sec:FIM,n:'Conferir e salvar',q:'Conferir e salvar',k:'fim'});return L}
+  if(E.recusa){a({id:'recusa',sec:'Recusa',n:'Termo de recusa',q:'Termo de recusa de atendimento',k:'recusa'},{id:'assrv',sec:'Recusa',n:'Termo de recusa',q:'Assinatura da vítima ou do responsável que recusou',k:'ass',pre:'rv'},{id:'test',sec:'Recusa',n:'Testemunha',q:'Testemunha',k:'campos',cs:[['testn','Nome da testemunha'],['testc','CPF da testemunha','numeric'],['testt','Telefone da testemunha','tel']],req:['testn']},{id:'assrt',sec:'Recusa',n:'Testemunha',q:'Assinatura da testemunha',k:'ass',pre:'rt'},ACI(),{id:'fim',sec:FIM,n:'Conferir e salvar',q:'Conferir e salvar',k:'fim'});return L}
   a(OP('faixa',FORA,'Vítima','Qual é a faixa etária da vítima?',['Adulto|Acima de 12 anos','Criança|1 a 12 anos','Bebê|Nascimento a 1 ano'],{rec:1}));
   a(OP('cen',FORA,'01 · Cenário','Como está o cenário?',['Seguro','Inseguro'],{d:1,rm:'Inseguro',ext:{Inseguro:['cenmed','Qual medida de controle foi realizada?']}}));
   a(OP('perigo',FORA,'01 · Cenário','Há perigo iminente?',SN,{d:1,rm:'Sim',ext:{Sim:['perimed','Qual medida de controle foi realizada?']}}));
@@ -343,7 +358,7 @@ function passos(){
     a(OP('sbvA',FORA,n,'A: '+S.A[0],O,o('A')));
     if(U&&r('sbvA')==='Ausente')a(OP('sbvA2',FORA,n,'A: Depois de refazer a manobra',O,{g:'Desfaça a hiperextensão e faça novamente. Como ficou depois da manobra?',d:1,rm:'Ausente'}));
     if(!pcrVA()){a(OP('sbvB',FORA,n,'B: '+S.B[0],O,o('B')),OP('sbvC',FORA,n,'C: '+S.C[0],O,o('C')))}
-    if(U&&vaOK()&&r('sbvB')==='Ausente'&&r('sbvC')==='OK')a({id:'resp',sec:FORA,n:'Parada respiratória',q:'Parada respiratória',k:'aviso',vm:1,g:'Não inicie a RCP. Instale o DEA e faça 1 ventilação a cada 5 segundos até chegar ao hospital.'});
+    if(respParada())a({id:'resp',sec:FORA,n:'Parada respiratória',q:'Parada respiratória',k:'aviso',vm:1,g:'Não inicie a RCP. Instale o DEA e faça 1 ventilação a cada 5 segundos até chegar ao hospital.'});
   }
   if(!pcr()){a(TX('queixa',FORA,'04 · Queixa principal','Queixa principal',{g:'Registre os sintomas que a vítima relatar.'}),
     OP('prior',FORA,'05 · Prioridade','Defina a prioridade da vítima',['5.1 · Parada cardiorrespiratória','5.2 · Emergência clínica','5.3 · Trauma'],{rm:'5.1 · Parada cardiorrespiratória'}))}
@@ -359,6 +374,10 @@ function passos(){
     SAM.forEach((x,i)=>a(TX('tsam'+i,FORA,'5.3 · SAMPLE',x,{per:i===5?['Como aconteceu (velocidade, cinto, altura da queda)','A vítima passou mal antes?']:null})))}}
   if(p==='5.1')a(TX('pcrtransp',FORA,'06 · Transporte','Transporte para a ambulância',{gl:['Se você atingir o número de choques do protocolo local, ou se o DEA indicar que o choque não é indicado, inicie a RCP e o transporte: faça 2 minutos de RCP (ou 5 ciclos) e corra em direção à ambulância por 10 segundos. Repita esse ciclo até chegar à ambulância.','Ao chegar à ambulância, mantenha a ressuscitação cardiopulmonar e a aplicação do DEA, se necessário.','Considere os equipamentos acessórios: aspiração, oxigênio, cânula orofaríngea ou nasofaríngea, abridor de boca, entre outros.'],lab:'Descreva como foi o transporte'}));
   else a({id:'sv',sec:FORA,n:'06 · Sinais vitais',q:'Sinais vitais',k:'sv'});
+  if(perguntaRem())a(OP('remocao',FORA,'06.1 · Remoção','Você vai decidir pela remoção?',SN,{d:1,ext:{'Não':['remmot','Explique o motivo e descreva as suas orientações para a vítima e o acompanhante']}}));
+  if(semRem()){a({id:'assnr',sec:FORA,n:'06.1 · Remoção',q:'Assinatura da vítima ou do acompanhante',k:'ass',pre:'nr',g:'Assina quem recebeu as orientações. Se a vítima for menor de idade, assina o acompanhante.',cs:[['nrquem','Quem está assinando?',QASS],['nrnome','Nome completo de quem assina']]},
+    {id:'assnp',sec:FORA,n:'06.1 · Remoção',q:'Assinatura do profissional',k:'ass',pre:'np',g:'Assina o profissional que decidiu e orientou. O nome e a matrícula entram sozinhos ao salvar a ficha.'},
+    ACI(),VIT(),{id:'hor',sec:FIM,n:'14 · Horários',q:'Horários',k:'hor'},{id:'fim',sec:FIM,n:'Conferir e salvar',q:'Conferir e salvar',k:'fim'});return L}
   const pt=l=>l.map((x,i)=>(l.length-i)+' · '+x),n7='07 · Glasgow';
   a(OP('go',DENTRO,n7,'Abertura ocular',pt(['Abrem espontaneamente','Abrem com comando verbal','Abrem por estímulo doloroso','Não abre os olhos'])),OP('gv',DENTRO,n7,'Resposta verbal',pt(['Conversa e está orientado','Conversa e está confuso','Conversa c/ palavras impróprias','Sons e gemidos','Nenhuma resposta'])),OP('gm',DENTRO,n7,'Resposta motora',pt(['Obedece ordens verbais','Estímulo doloroso · localiza','Estímulo doloroso · retirada','Padrão flexor à dor','Padrão extensor à dor','Sem resposta motora'])),OP('cp',DENTRO,n7,'Contratilidade pupilar',['Pupilas isocóricas · 0','Anisocoria · −1','Midríase · −2']));
   a({id:'rts',sec:DENTRO,n:'08 · Trauma Score (RTS)',q:'Código de remoção',k:'rts'},{id:'pm',sec:DENTRO,n:'09 · Prescrição médica',q:'Há prescrição médica?',k:'pm'},{id:'dcap',sec:DENTRO,n:'10 · DCAPBTLS / PLUS',q:'Nova avaliação da cabeça aos pés',k:'dcap'},{id:'tr',sec:DENTRO,n:'11 · Durante o transporte',q:'Sinais vitais no transporte',k:'tr'});
@@ -382,9 +401,9 @@ const chP=p=>p.id+JSON.stringify(p.ops||'');
 function depois(k,v){const R0=E.R;E.R={...R0,[k]:v};if(k==='avpu'&&v==='P'&&!E.R.pexpr)E.R.pexpr='Sim';const l=passos();E.R=R0;return l}
 function perdas(k,v){if(E.teste)return [];const d=new Set(depois(k,v).map(chP));return passos().filter(p=>p.k!=='fim'&&!d.has(chP(p)))}
 /* Mantidos de antes da mudança. Se a pergunta voltar para a ficha, ela volta com a resposta e sai desta lista */
-function mantidos(){if(E.teste||E.recusa||!E.man)return [];const ids=new Set(passos().map(p=>p.id));return E.man.filter(p=>!ids.has(p.id)&&conteudo([p]).tem)}
+function mantidos(){if(E.teste||E.recusa===1||!E.man)return [];const ids=new Set(passos().map(p=>p.id));return E.man.filter(p=>!ids.has(p.id)&&conteudo([p]).tem)}
 const rotulo=(k,v)=>{const p=passos().find(x=>x.id===k),o=p&&p.junto&&p.ops.find(y=>y.split('|')[0]===v);return o?o.replace('|',' · '):v};
-const PODEMANTER=['prior','avpu','pexpr','sbvA','sbvA2','sbvB','sbvC','tvit'];
+const PODEMANTER=['prior','avpu','pexpr','sbvA','sbvA2','sbvB','sbvC','tvit','remocao'];
 function mantem(l,k,v){const vivas=new Set(depois(k,v).map(p=>p.id));E.man||=[];
   l.forEach(p0=>{if(p0.id==='prior')return;if(!conteudo([p0]).tem){limpaPerg([p0]);return}
     let p=JSON.parse(JSON.stringify(p0));
@@ -392,20 +411,21 @@ function mantem(l,k,v){const vivas=new Set(depois(k,v).map(p=>p.id));E.man||=[];
     if(vivas.has(p.id)){let s='_ant';while(E.man.some(y=>y.id===p0.id+s))s+='x';chavesP(p0).forEach(c=>{if(E.R[c]!==undefined){E.R[c+s]=E.R[c];delete E.R[c]}});delete E.P[p0.id];
       p.id=p0.id+s;['ext','ext2'].forEach(e=>{if(p[e])Object.values(p[e]).forEach(z=>z[0]+=s)});E.grav.forEach(g=>{if(g.id===p0.id)g.id=p.id});E.fotos.forEach(f=>{if(f.id===p0.id)f.id=p.id})}
     delete E.P[p.id];E.man=E.man.filter(y=>y.id!==p.id);E.man.push(p)})}
-const chavesP=p=>['obs_'+p.id,...(p.k==='choques'?['choq','nchoq','choqh','nchoqh','choqok']:p.k==='multi'?['equip','equipout']:p.k==='sv'?['pas','pad','fr','fc']:p.k==='dest'?['','o','f','e'].map(x=>'dest'+p.i+x):p.cs?p.cs.map(c=>c[0]):[p.id,...Object.values(p.ext||{}).map(e=>e[0]),...Object.values(p.ext2||{}).map(e=>e[0])])];
+const chavesP=p=>['obs_'+p.id,...(p.k==='choques'?['choq','nchoq','choqh','nchoqh','choqok']:p.k==='multi'?['equip','equipout']:p.k==='sv'?['pas','pad','fr','fc']:p.k==='tr'?Object.keys(E.R).filter(x=>/^tr(n$|\d+_)/.test(x)):p.k==='pm'?Object.keys(E.R).filter(x=>/^pm(n$|sel$|\d+_)/.test(x)):p.k==='dcap'?['reav']:p.k==='dest'?['','o','f','e'].map(x=>'dest'+p.i+x):p.cs?p.cs.map(c=>c[0]):[p.id,...(p.id==='remocao'?['remalerta','remciente']:[]),...Object.values(p.ext||{}).map(e=>e[0]),...Object.values(p.ext2||{}).map(e=>e[0])])];
 const cheia=k=>Array.isArray(r(k))?r(k).some(Boolean):t(k)!=='';
-function conteudo(l){const ids=new Set(l.map(p=>p.id)),c={g:E.grav.filter(g=>g.id&&ids.has(g.id)),f:E.fotos.filter(f=>ids.has(f.id)),s:l.filter(p=>p.pre&&E.ass[p.pre]).map(p=>p.pre)};
+function conteudo(l){const ids=new Set(l.map(p=>p.id)),lc=ids.has('dcap')&&E.les.length,c={g:E.grav.filter(g=>(g.id&&ids.has(g.id))||(lc&&g.les)),f:E.fotos.filter(f=>ids.has(f.id)),s:l.filter(p=>p.pre&&E.ass[p.pre]).map(p=>p.pre)};
   /* no SBV, só um toque em OK não pede aviso: a pergunta mudou de tipo e é respondida de novo */
-  c.r=l.filter(p=>p.id!=='prior'&&chavesP(p).some(k=>cheia(k)&&!(p.n==='03.1 · SBV'&&k===p.id)));c.na=new Set(c.g.map(g=>g.gr||g.a)).size;c.tem=c.r.length+c.na+c.f.length+c.s.length>0;return c}
-function limpaPerg(l){const c=conteudo(l);c.g.forEach(g=>apagaArq(g.a));E.grav=E.grav.filter(g=>!c.g.includes(g));c.f.forEach(f=>apagaArq(f.a));E.fotos=E.fotos.filter(f=>!c.f.includes(f));
+  c.r=l.filter(p=>(p.id==='dcap'&&lc)||p.id!=='prior'&&chavesP(p).some(k=>cheia(k)&&!(p.n==='03.1 · SBV'&&k===p.id)));c.na=new Set(c.g.map(g=>g.gr||g.a)).size;c.tem=c.r.length+c.na+c.f.length+c.s.length>0;return c}
+function limpaPerg(l){const c=conteudo(l);if(l.some(p=>p.id==='dcap'))E.les=[];c.g.forEach(g=>apagaArq(g.a));E.grav=E.grav.filter(g=>!c.g.includes(g));c.f.forEach(f=>apagaArq(f.a));E.fotos=E.fotos.filter(f=>!c.f.includes(f));
   c.s.forEach(k=>{const q=E.ass[k];apagaArq(q.a);if(q.r)apagaArq(q.r);delete E.ass[k]});l.forEach(p=>{chavesP(p).forEach(k=>delete E.R[k]);delete E.P[p.id]});if(E.man)E.man=E.man.filter(y=>!l.some(p=>p.id===y.id))}
-let MUD=null;
-async function escolhe(k,v){if(REC&&(perdas(k,v).length))await recFim();const l=perdas(k,v);if(l.length&&conteudo(l).tem){MUD={k,v,l};abre('muda');return}if(l.length)limpaPerg(l);marca(k,v)}
+let MUD=null,ALM='';
+async function escolhe(k,v,ciente){if(k==='remocao'&&v==='Não'&&!ciente){const m=motivosAlerta();if(m&&m!==r('remciente')){if(REC)await recFim();ALM=m;abre('alerta');return}}if(REC&&(perdas(k,v).length))await recFim();const l=perdas(k,v);if(l.length&&conteudo(l).tem){MUD={k,v,l};abre('muda');return}if(l.length)limpaPerg(l);marca(k,v)}
 /* Trocou para uma escolha sem descrição: o áudio daquela resposta é descartado (gestão 24/12) */
 function semDescricao(p){const f=()=>{if(descreve(p)||!audio(p.id))return;E.grav.filter(g=>g.id===p.id&&!g.geral).forEach(g=>apagaArq(g.a));E.grav=E.grav.filter(g=>g.id!==p.id||g.geral);recado('Áudio descartado: a nova resposta não tem descrição.');if(E.id===p.id&&!folha)desenha();else guarda()};
   if(REC&&!REC.onde.geral)recFim().then(f);else f()}
+const QASS=['Vítima','Acompanhante'],QREC=['Vítima','Responsável'];
 const TVIT=['Lojista','Funcionário do shopping','Cliente'];
-const VIT=()=>{const c=r('vtipo')==='Cliente';return {id:'vit',sec:FIM,n:'12 · Dados da vítima',q:'Dados da vítima',k:'campos',req:['vtipo','vnome'],cs:[['vtipo','Tipo de vítima',TVIT],...(!r('vtipo')?[]:[['vnome','Nome da vítima'],['vmat',c?'CPF da vítima':'Matrícula / CPF','numeric'],['vidade','Idade','numeric'],['vgen','Gênero',['Masculino','Feminino']],['vcont','Telefone da vítima','tel'],...(c?[]:[['vfun','Função'],['vemp','Empresa'],['vger','Gerência'],['vsup','Sup./encarregado da vítima']]),['hospac','Acompanhante que ficou no hospital'],['hospt','Telefone do acompanhante','tel']])]}};
+const VIT=()=>{const c=r('vtipo')==='Cliente';return {id:'vit',sec:FIM,n:'12.1 · Dados da vítima',q:'Dados da vítima',k:'campos',req:['vtipo','vnome'],cs:[['vtipo','Tipo de vítima',TVIT],...(!r('vtipo')?[]:[['vnome','Nome da vítima'],['vmat',c?'CPF da vítima':'Matrícula / CPF','numeric'],['vidade','Idade','numeric'],['vgen','Gênero',['Masculino','Feminino']],['vcont','Telefone da vítima','tel'],...(c?[]:[['vfun','Função'],['vemp','Empresa'],['vger','Gerência'],['vsup','Sup./encarregado da vítima']]),['hospac',semRem()?'Acompanhante':'Acompanhante que ficou no hospital'],['hospt','Telefone do acompanhante','tel']])]}};
 /* Bombeiros: cadastro do app, só do contrato em uso. A ficha guarda a matrícula. */
 const equipe=()=>((CFG&&CFG.funcionarios)||[]).filter(f=>f.contrato===E.contrato).map(f=>({m:String(f.matricula),n:f.nome+' · '+f.matricula})).sort((a,b)=>a.n.localeCompare(b.n,'pt-BR'));
 const nomeEq=m=>(equipe().find(x=>x.m===m)||{n:m}).n;
@@ -414,7 +434,7 @@ const audio=id=>E.grav.some(g=>g.id===id&&!g.geral);
 function ok(p){const k=p.k,e=p.ext&&p.ext[r(p.id)],e2=p.ext2&&p.ext2[r(p.id)];
   if(k==='tini'||k==='tfim')return true;if(k==='tenv')return false;if(k==='tfoto')return E.fotos.some(f=>f.id===p.id);if(k==='tbar')return E.grav.some(g=>g.id===p.id&&g.geral);
   if(k==='fim')return true;if(k==='aviso')return !!r(p.id);
-  if(k==='op'){if(!r(p.id))return false;return (!e||!!t(e[0])||audio(p.id))&&(!e2||!!r(e2[0]))}
+  if(k==='op'){if(!r(p.id)||(p.id==='remocao'&&alertaPend()))return false;return (!e||!!t(e[0])||audio(p.id))&&(!e2||!!r(e2[0]))}
   if(audio(p.id))return true;
   if(k==='txt'||k==='conta')return !!t(p.id);if(k==='choques')return !!r('choqok');if(k==='multi')return (r('equip')||[]).some(Boolean)&&(!r('equip').includes('Outros')||!!t('equipout'));
   if(k==='sv')return ['pas','pad','fr','fc'].every(x=>t(x));if(k==='rts')return rts().tot!=null;
@@ -422,7 +442,7 @@ function ok(p){const k=p.k,e=p.ext&&p.ext[r(p.id)],e2=p.ext2&&p.ext2[r(p.id)];
   if(k==='dcap')return E.les.length>0||r('reav')==='OK';
   if(k==='tr')return !!t('tr0_fc');if(k==='aci')return !!(r('forma')&&t('quem')&&(r('bomb')||[]).some(Boolean)&&(r('despsel')==='Não'||(r('despsel')==='Sim'&&t('desp'))));if(k==='campos')return p.req.every(x=>t(x));
   if(k==='dest')return !!t('dest'+p.i)&&(t('dest'+p.i)!=='Outros'||!!t('dest'+p.i+'o'));if(k==='ass')return !!E.ass[p.pre];
-  if(k==='recusa')return !!(t('recnome')&&t('reccpf'));if(k==='hor')return !!(E.H[0]&&E.H[1]);return true}
+  if(k==='recusa')return !!(t('recnome')&&t('reccpf')&&r('recquem')&&(r('recquem')!=='Responsável'||t('recvit')));if(k==='hor')return !!(E.H[0]&&E.H[1]);return true}
 
 /* ---- Contas da ficha do site ---- */
 function rts(){const v=k=>r(k)?Number(r(k)[0]):null,o=v('go'),b=v('gv'),m=v('gm'),cp=r('cp')?({P:0,A:1,M:2})[r('cp')[0]]:null;
@@ -441,7 +461,8 @@ const campo=(k,l,tp)=>{const id='c_'+k;return '<label class="c" for="'+id+'">'+l
 const area=(k,l)=>'<label class="c" for="c_'+k+'">'+l+'<textarea id="c_'+k+'" data-k="'+k+'" placeholder="Escreva ou grave aqui embaixo">'+esc(r(k))+'</textarea></label>';
 const ops=(k,l,o={})=>'<div class="ops '+(o.d?'d':'')+(o.junto?' junto':'')+'">'+l.map(x=>{const[a,b]=x.split('|');return '<button type="button" class="op '+(o.rm===a?'r':'')+'" data-o="'+k+'" data-v="'+esc(a)+'" aria-pressed="'+(r(k)===a)+'">'+esc(a)+(b?(o.junto?' · '+b:'<small>'+b+'</small>'):'')+'</button>'}).join('')+'</div>';
 const conta=(k,l,mn)=>'<div class="bloco"><h2>'+l+'</h2><div class="passo"><button type="button" data-c="'+k+'" data-n="-1" aria-label="Diminuir">−</button><b>'+(num(k)??mn)+'</b><button type="button" data-c="'+k+'" data-n="1" aria-label="Aumentar">+</button></div>'+(E.R[k+'h']?.length?'<p class="sub">Horários: '+E.R[k+'h'].join(' · ')+'</p>':'')+'</div>';
-const horas=()=>'<div class="lst">'+HORS.map((h,i)=>'<div><span>'+h+'</span>'+(E.H[i]?'<input type="time" aria-label="'+h+'" data-h="'+i+'" value="'+E.H[i]+'" style="width:128px;flex:none">':'<button type="button" class="btn secu mini" data-hm="'+i+'">Marcar agora</button>')+'</div>').join('')+'</div>';
+const HI=()=>semRem()?[0,1]:HORS.map((x,i)=>i);
+const horas=()=>'<div class="lst">'+HI().map(i=>[HORS[i],i]).map(([h,i])=>'<div><span>'+h+'</span>'+(E.H[i]?'<input type="time" aria-label="'+h+'" data-h="'+i+'" value="'+E.H[i]+'" style="width:128px;flex:none">':'<button type="button" class="btn secu mini" data-hm="'+i+'">Marcar agora</button>')+'</div>').join('')+'</div>';
 const tempo=s=>z(s/60|0)+':'+z(s%60);
 /* Uma gravação longa é guardada em pedaços (campo gr igual); na tela aparece como uma só */
 const grupos=f=>{const o=[];E.grav.filter(f).forEach(g=>{const k=g.gr||g.a,x=o.find(y=>y.k===k);if(x)x.s+=g.s;else o.push({k,s:g.s,q:g.q,geral:g.geral})});return o};
@@ -480,12 +501,13 @@ function corpo(p){const k=p.k,e=p.ext&&p.ext[r(p.id)],e2=p.ext2&&p.ext2[r(p.id)]
   if(p.per)h+='<div class="guia">'+p.per.map(x=>'<p>'+x+'</p>').join('')+'</div>';
   if(k==='op'){h+=ops(p.id,p.ops,p);if(e)h+=e[2]?campo(...e):area(e[0],e[1]);if(e2)h+='<h2>'+e2[1]+'</h2>'+ops(e2[0],SN,{d:1});
     if(p.fig)h+='<div class="g2"><figure><img alt="Adulto: uma pá abaixo da clavícula direita e outra na lateral esquerda do tórax" src="'+OC_FIG.deaAdulto+'">Adulto</figure><figure><img alt="Infantil: uma pá na frente, no centro do tórax, e outra nas costas, entre as escápulas" src="'+OC_FIG.deaInfantil+'">Infantil · frente e costas</figure></div>';
+    if(p.id==='remocao'){if(r(p.id)==='Sim')h+=TRANSP}
     if(p.rec)h+='<button type="button" class="btn perigo" data-a="recusa">Vítima recusou o atendimento</button>'}
   if(k==='txt')h+=area(p.id,p.lab||'Resposta');
   if(k==='conta')h+=conta('nvit','Número de vítimas',0);
   if(k==='choques')h+=conta('choq','Choques aplicados',0)+conta('nchoq','Choques NÃO indicados',0)+'<p class="sub">Cada toque no + guarda a hora sozinho.</p><button type="button" class="btn lin" data-a="choqok">'+(r('choqok')?'✔ Contagem confirmada':'Confirmar contagem')+'</button>';
   if(k==='multi'){const Q=r('equip')&&r('equip').length?r('equip'):[''],nada=Q[0]==='Nenhum';h+='<div class="bloco">'+Q.map((b,i)=>'<label class="c" for="qq'+i+'">Equipamento '+(i+1)+'<span style="display:flex;gap:8px"><select id="qq'+i+'" data-qq="'+i+'" style="flex:1"><option value="">Escolha…</option>'+p.ops.filter(o=>o===b||(!Q.includes(o)&&(o!=='Nenhum'||Q.length===1))).map(o=>'<option'+(o===b?' selected':'')+'>'+o+'</option>').join('')+'</select>'+(Q.length>1?'<button type="button" class="btn lin mini" data-qx="'+i+'" aria-label="Tirar equipamento '+(i+1)+'">Tirar</button>':'')+'</span></label>').join('')+(!nada&&Q.every(Boolean)&&Q.length<p.ops.length-1?'<button type="button" class="btn lin" data-a="maisequip">+ Adicionar equipamento</button>':'')+'</div>'+(Q.includes('Outros')?area('equipout','Quais outros equipamentos e acessórios?'):'')}
-  if(k==='sv')h+='<div class="g2">'+campo('pas','PA sistólica (mmHg)','numeric')+campo('pad','PA diastólica (mmHg)','numeric')+campo('fr','FR (rpm)','numeric')+campo('fc','FC (bpm)','numeric')+'</div><div class="al" id="al"></div><div class="guia" id="svt" hidden>Transporte a vítima para a ambulância. Reúna todo o material e equipamento.</div>';
+  if(k==='sv')h+='<div class="g2">'+campo('pas','PA sistólica (mmHg)','numeric')+campo('pad','PA diastólica (mmHg)','numeric')+campo('fr','FR (rpm)','numeric')+campo('fc','FC (bpm)','numeric')+'</div><div class="al" id="al"></div>'+(perguntaRem()?'':TRANSP);
   if(k==='rts'){const x=rts(),v=n=>n??'—';h+='<div class="bloco"><div class="lst"><div><span>Resultado GCS · '+v(x.g)+'</span><b>'+v(x.cg)+' pts</b></div><div><span>PA sistólica · '+v(x.ps)+'</span><b>'+v(x.c1)+' pts</b></div><div><span>Frequência respiratória · '+v(x.fr)+'</span><b>'+v(x.c2)+' pts</b></div></div></div>'+
     (x.tot==null?'<div class="demo">Faltam dados do Glasgow, da PA sistólica ou da FR para calcular o RTS.</div>'+(prior()==='5.1'?'<div class="g2">'+campo('pas','PA sistólica','numeric')+campo('fr','FR (rpm)','numeric')+'</div>':''):'<div class="bloco"><span class="sub">Total RTS</span><span class="res" style="color:var(--'+(x.tot>=11?'ok':'nc')+')">'+x.tot+' · '+(x.tot>=11?'Estável':'Instável')+'</span></div><div class="guia '+(x.tot>=11?'':'vm')+'">'+(x.tot>=11?'Oriente o operador do veículo de emergência a conduzir em código 2: somente as luzes ligadas.':'Oriente o operador do veículo de emergência a conduzir em código 3: luzes e sirenes ligadas. Cuidado.')+'</div>')}
   if(k==='pm'){h+=ops('pmsel',['Sem prescrição','Com prescrição']);if(r('pmsel')==='Com prescrição'){const n=r('pmn')||1;for(let i=0;i<n;i++)h+='<div class="bloco">'+campo('pm'+i+'_med','Medicamento')+'<div class="g2">'+campo('pm'+i+'_dose','Dose')+campo('pm'+i+'_via','Via')+'</div></div>';h+='<button type="button" class="btn lin" data-mais="pmn">+ Adicionar medicamento</button>'}}
@@ -495,10 +517,10 @@ function corpo(p){const k=p.k,e=p.ext&&p.ext[r(p.id)],e2=p.ext2&&p.ext2[r(p.id)]
   if(k==='aci'){h+='<div class="g2">'+campo('data','Data','date')+'<label class="c" for="hac">Hora do acionamento<input id="hac" type="time" data-h="0" value="'+(E.H[0]||'')+'"></label></div>'+campo('forma','Forma de acionamento',['Rádio','Telefone','Presencial'])+campo('quem','Quem acionou (nome e função / loja)')+campo('ref1','Local · Referência 1 (ex.: loja)')+campo('ref2','Local · Referência 2 (ex.: piso L1)')+campo('ref3','Local · Referência 3 (ex.: alameda)');
     const EQ=equipe(),B=r('bomb')&&r('bomb').length?r('bomb'):[''];h+='<div class="bloco"><h2>Bombeiros acionados</h2>'+B.map((b,i)=>'<label class="c" for="bb'+i+'">Bombeiro '+(i+1)+'<span style="display:flex;gap:8px"><select id="bb'+i+'" data-bb="'+i+'" style="flex:1"><option value="">Escolha o nome…</option>'+EQ.filter(x=>x.m===b||!B.includes(x.m)).map(x=>'<option value="'+esc(x.m)+'"'+(x.m===b?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select>'+(B.length>1?'<button type="button" class="btn lin mini" data-bx="'+i+'" aria-label="Tirar bombeiro '+(i+1)+'">Tirar</button>':'')+'</span></label>').join('')+(B.length<EQ.length?'<button type="button" class="btn lin" data-a="maisbomb">+ Adicionar bombeiro</button>':'')+'</div>'+campo('despsel','Houve código de despacho?',SN)+(r('despsel')==='Sim'?campo('desp','Qual código de despacho?'):'')}
   if(k==='dest'){const d='dest'+p.i;h+='<label class="c" for="c_'+d+'">Hospital<select id="c_'+d+'" data-k="'+d+'" data-re="1"><option value="">Escolha…</option>'+Object.entries(HOSP).map(([c,l])=>'<optgroup label="'+c+'">'+l.map(x=>'<option'+(r(d)===x?' selected':'')+'>'+x+'</option>').join('')+'</optgroup>').join('')+'<option'+(r(d)==='Outros'?' selected':'')+'>Outros</option></select></label>'+(r(d)==='Outros'?campo(d+'o','Qual hospital?'):'')+campo(d+'f','Número da ficha hospitalar')+'<h2>Como a vítima chegou?</h2>'+ops(d+'e',['Estável','Instável'],{d:1,rm:'Instável'})}
-  if(k==='recusa')h+=campo('recnome','Nome de quem recusou')+campo('reccpf','CPF','numeric')+'<div class="guia">Recuso o atendimento oferecido pelos Bombeiros, ciente de que esta conduta pode trazer danos à minha saúde, e isento a Brasil Gestão e seus profissionais de qualquer responsabilidade.</div><button type="button" class="voltar" data-a="desrecusa">‹ Voltar para a ficha de atendimento</button>';
+  if(k==='recusa')h+=campo('recquem','Quem está recusando?',QREC)+(r('recquem')==='Responsável'?campo('recvit','Nome da vítima'):'')+campo('recnome','Nome de quem recusou')+campo('reccpf','CPF','numeric')+'<div class="guia">Recuso o atendimento oferecido pelos Bombeiros, ciente de que esta conduta pode trazer danos à minha saúde, e isento a Brasil Gestão e seus profissionais de qualquer responsabilidade.</div><button type="button" class="voltar" data-a="desrecusa">‹ Voltar para a ficha de atendimento</button>';
   if(k==='ass'){const A=E.ass[p.pre];if(A)h+='<div class="bom">✔ Assinatura validada</div><div class="bloco">'+assCard(A,p.pre)+'<button type="button" class="btn lin mini" data-a="reass">Assinar de novo</button></div>';
     else h+=(p.cs||[]).map(c=>campo(...c)).join('')+'<div class="bloco"><h2>Assine com o dedo</h2><canvas id="cv" aria-label="Área de assinatura"></canvas><button type="button" class="btn lin mini" data-a="limpa">Limpar</button><p class="sub" id="avass"></p><div class="erro" id="aerr" role="alert" hidden></div><div style="display:flex;gap:10px"><button type="button" class="btn pri" style="flex:1" data-a="valida">Validar assinatura</button><button type="button" class="semfoto" id="semfoto" data-a="semfoto" aria-pressed="false" aria-label="Validar sem foto do rosto"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM3 3l18 18"/></svg></button></div></div>'}
-  if(k==='hor')h+='<div class="bloco">'+horas()+'</div>'+campo('ambkm','KM de chegada na base','numeric');
+  if(k==='hor')h+='<div class="bloco">'+horas()+'</div>'+(semRem()?'':campo('ambkm','KM de chegada na base','numeric'));
   if(k==='tini')h+='<div class="bloco"><p>São 5 testes rápidos e o envio com a sua matrícula e senha. Quando o celular pedir, toque em <b>Permitir</b> para câmera, microfone e localização.</p></div><div class="guia">A ficha de ocorrência só é liberada neste celular depois que o teste for concluído e enviado.</div><div class="bloco"><h2>O que fica guardado</h2><p>As fotos, as assinaturas e os áudios deste teste são guardados para conferir se chegaram bem. Uma vez por mês eles são apagados e fica só o resultado.</p></div><p class="sub">Emergência acontecendo agora? Atenda a vítima e anote os dados no papel.</p>';
   if(k==='tfoto')h+='<button type="button" class="btn '+(ok(p)?'lin':'secu')+'" data-f="foto">'+(ok(p)?'Bater outra foto':'Abrir a câmera')+'</button>';
   if(k==='tbar')h+=ok(p)?'<div class="audios">'+linAud(g=>g.id===p.id&&g.geral,()=>'✔ Áudio · ')+'</div>':'';
@@ -517,12 +539,13 @@ function resp(p){const v=x=>x==null||x===''?'– – – –':x,e=(p.ext&&p.ext[
   else if(k==='tr'){const o=[];for(let i=0;i<(r('trn')||1);i++)if(t('tr'+i+'_fc'))o.push(t('tr'+i+'_h')+' · FC '+t('tr'+i+'_fc')+' · PA '+(t('tr'+i+'_pas')||'–')+'/'+(t('tr'+i+'_pad')||'–')+' · FR '+(t('tr'+i+'_fr')||'–')+' · SpO₂ '+(t('tr'+i+'_sat')||'–')+' · '+(r('tr'+i+'_avpu')||'–'));s=v(o.join('\n'))}
   else if(k==='aci')s=[t('data').split('-').reverse().join('/'),E.H[0],r('forma'),t('quem'),t('ref1'),t('ref2'),t('ref3'),(r('bomb')||[]).filter(Boolean).map(nomeEq).join(', '),r('despsel')==='Sim'?'Código de despacho: '+t('desp'):r('despsel')==='Não'?'Sem código de despacho':''].filter(Boolean).join('\n');
   else if(k==='campos')s=v(p.cs.filter(c=>t(c[0])).map(c=>c[1]+': '+t(c[0])).join('\n'));else if(k==='dest'){const d='dest'+p.i;s=v([t(d)==='Outros'?t(d+'o'):t(d),t(d+'f')&&'Ficha '+t(d+'f'),r(d+'e')].filter(Boolean).join('\n'))}
-  else if(k==='recusa')s=v([t('recnome'),t('reccpf')].filter(Boolean).join(' · '));else if(k==='ass')s=E.ass[p.pre]?[...(p.cs||[]).map(c=>t(c[0])),'Assinado em '+E.ass[p.pre].h+(E.ass[p.pre].sf?' (sem foto do rosto)':'')].filter(Boolean).join('\n'):v('');
-  else if(k==='hor')s=v([...HORS.map((x,i)=>E.H[i]&&x+': '+E.H[i]),t('ambkm')&&'KM '+t('ambkm')].filter(Boolean).join('\n'));else if(k==='aviso')s=r(p.id)?'Orientação lida':v('');
+  else if(k==='recusa')s=v([r('recquem'),t('recnome'),t('reccpf'),r('recquem')==='Responsável'&&t('recvit')&&'Vítima: '+t('recvit')].filter(Boolean).join(' · '));else if(k==='ass')s=E.ass[p.pre]?[...(p.cs||[]).map(c=>t(c[0])),'Assinado em '+E.ass[p.pre].h+(E.ass[p.pre].sf?' (sem foto do rosto)':'')].filter(Boolean).join('\n'):v('');
+  else if(k==='hor')s=v([...HI().map(i=>E.H[i]&&HORS[i]+': '+E.H[i]),!semRem()&&t('ambkm')&&'KM '+t('ambkm')].filter(Boolean).join('\n'));else if(k==='aviso')s=r(p.id)?'Orientação lida':v('');
+  if(p.id==='remocao'&&(r('remalerta')||[]).length)s+='\nAlerta do app: '+r('remalerta').join('\nAlerta do app: ');
   if(t('obs_'+p.id))s=(s==='– – – –'?'':s+'\n')+t('obs_'+p.id);if(audio(p.id)&&descreve(p))s=(s==='– – – –'?'':s+'\n')+'Respondido por áudio';const nf=E.fotos.filter(f=>f.id===p.id).length;if(nf)s=(s==='– – – –'?'':s+'\n')+nf+(nf>1?' fotos':' foto');return s}
 function relato(){let n='';return '<div class="rel">'+passos().filter(p=>p.k!=='fim').map(p=>(p.n!==n?(n=p.n,'<h3>'+p.n+'</h3>'):'')+(p.k==='dcap'&&E.les.length?'<section><div class="dois" style="border:0">'+mapa('F',1)+mapa('C',1)+'</div>'+E.les.map((l,i)=>lesao(l,i)).join('')+'</section>':'<div><span>'+esc(p.q)+'</span><b>'+esc(resp(p))+'</b></div>')).join('')+relMan()+'</div>'}
 function relMan(){const l=mantidos();let n='';return l.length?'<h3>Registrado antes da mudança</h3>'+l.map(p=>'<div><span>'+esc(p.n)+'<br>'+esc(p.q)+'</span><b>'+esc(resp(p))+'</b></div>').join(''):''}
-function vivos(p){const nm=k=>{const f=quemE(k);return f?f.nome:t(k).length===6?'Matrícula não encontrada neste contrato.':''};if(p.k==='tenv')$('#tnome').textContent=nm('tmat');if(p.k==='fim')$('#rnome').textContent=nm('regmat');if(p.k==='sv')$('#svt').hidden=!ok(p);if(p.k==='sv')$('#al').innerHTML=alertas(num('fc'),num('pas'),num('pad'),num('fr'),null);
+function vivos(p){const nm=k=>{const f=quemE(k);return f?f.nome:t(k).length===6?'Matrícula não encontrada neste contrato.':''};if(p.k==='tenv')$('#tnome').textContent=nm('tmat');if(p.k==='fim')$('#rnome').textContent=nm('regmat');if(p.k==='sv')$('#al').innerHTML=alertas(num('fc'),num('pas'),num('pad'),num('fr'),null);
   if(p.k==='tr')for(let i=0;i<(r('trn')||1);i++){const a=x=>num('tr'+i+'_'+x),ic=a('fc')&&a('pas')?Math.round(100*a('fc')/a('pas'))/100:null,b=$('#ic'+i),RK={A:4,V:3,P:2,U:1},n=RK[r('tr'+i+'_avpu')],o=i?RK[r('tr'+(i-1)+'_avpu')]:0;
     b.textContent=ic==null?'—':ic.toFixed(2).replace('.',',');b.className='ic '+(ic==null?'':ic>=.9?'vm':ic>=.8?'am':'vd');
     $('#al'+i).innerHTML=a('fc')==null?'':alertas(a('fc'),a('pas'),a('pad'),a('fr'),a('sat'))+(n&&o&&n!==o?'<span class="'+(n>o?'v':'')+'">'+(n>o?'▲':'▼')+' AVPU</span>':'')}}
@@ -536,8 +559,8 @@ function desenha(topo){const c=$('#corpo'),oc=E.tela==='ficha',y=c.scrollTop;let
   else if(!oc){$('#fx1').textContent='Nova ocorrência';c.innerHTML='<button type="button" class="voltar" data-a="inicio">‹ Voltar ao início</button><h1>Tipo de ocorrência</h1><div class="ops"><button type="button" class="op" data-a="comeca" style="min-height:96px;font-size:23px">Emergência médica<small>Abre o guia de atendimento</small></button><button type="button" class="op" disabled style="min-height:96px;font-size:23px">Incêndio<small>Ficha ainda não feita</small></button></div><p class="sub">Ao tocar, o app já marca a hora do acionamento. Dá para corrigir depois.</p>'}
   else{const L=passos();let i=L.findIndex(x=>x.id===E.id);if(i<0){i=L.findIndex(x=>!ok(x));if(i<0)i=0;E.id=L[i].id}p=L[i];
     $('#fx1').textContent=(pcr()&&p.sec===FORA?'PCR · ':'')+p.sec;$('#prog i').style.width=Math.round(100*(i+1)/L.length)+'%';
-    $('#ferr [data-f=hor] span').textContent='Horários '+Object.values(E.H).filter(Boolean).length+'/6';$('#ferr [data-f=foto] span').textContent='Foto'+(E.fotos.length?' ('+E.fotos.length+')':'');
-    c.innerHTML='<div class="sec"><span>'+p.n+'</span><span>'+(i+1)+' de '+L.length+'</span></div><h1>'+esc(p.q)+'</h1>'+(aviso?'<div class="erro" role="alert">'+esc(aviso)+'</div>':'')+corpo(p)+segura(p)+(p.k==='fim'?'':fotosDe(p.id));
+    $('#ferr [data-f=hor] span').textContent='Horários '+HI().filter(i=>E.H[i]).length+'/'+HI().length;$('#ferr [data-f=foto] span').textContent='Foto'+(E.fotos.length?' ('+E.fotos.length+')':'');
+    c.innerHTML='<div class="sec"><span>'+p.n+'</span><span>'+(i+1)+' de '+L.length+'</span></div><h1>'+esc(p.q)+'</h1>'+(aviso?'<div class="erro" role="alert">'+esc(aviso)+'</div>':'')+corpo(p)+segura(p)+(p.id==='remocao'?'<button type="button" class="btn perigo" data-a="recusarem">Termo de recusa<small style="display:block;font-weight:500;font-size:14px">A vítima ou o responsável não aceita a remoção</small></button>':'')+(p.k==='fim'?'':fotosDe(p.id));
     if(E.teste){$('#ferr').hidden=p.k!=='tbar';$('#fx1').textContent=p.sec}pe(p);vivos(p);if(p.k==='ass')assinatura()}
   pintaRec();  aviso='';c.scrollTop=topo?0:y;pinta();guarda()}
 function pinta(){pintaRec();if(E.teste)$('#fx2').textContent='';else if(E.ini&&E.tela==='ficha'){const d=Math.max(0,Math.floor((Date.now()-E.ini)/1e3));$('#fx2').textContent='Tempo '+(d>=3600?(d/3600|0)+':':'')+z((d/60|0)%60)+':'+z(d%60)}}
@@ -552,6 +575,7 @@ function abre(q){paraCam();folha=q;const f=document.createElement('div');f.class
   if(q==='muda'){const c=conteudo(MUD.l),n=(x,s,pl)=>x?[x+' '+(x>1?pl:s)]:[],w=[...n(c.r.length,'pergunta respondida','perguntas respondidas'),...n(c.na,'áudio','áudios'),...n(c.f.length,'foto','fotos'),...n(c.s.length,'assinatura','assinaturas')];
 const mt=PODEMANTER.includes(MUD.k),onde=esc([...new Set(MUD.l.filter(p=>conteudo([p]).tem).map(p=>p.n))].join(', '));
     f.innerHTML='<div role="dialog" aria-label="Mudar a resposta"><h1>Mudar para "'+esc(rotulo(MUD.k,MUD.v))+'"?</h1><p>Você já registrou em <b>'+onde+'</b>: '+w.join(', ')+'.</p>'+(mt?'<p>Quer manter ou descartar essas informações?</p><button type="button" class="btn pri" data-a="mudaman">Mudar e manter<small style="display:block;font-weight:500;font-size:14px">Descrições, áudios e fotos continuam na ficha</small></button>':'')+'<button type="button" class="btn perigo" data-a="mudasim">Mudar e descartar<small style="display:block;font-weight:500;font-size:14px">Apaga tudo isso. Não dá para recuperar</small></button><button type="button" class="btn secu" data-a="fecha">Não mudar</button></div>'}
+  if(q==='alerta')f.innerHTML='<div role="dialog" aria-label="Alerta antes de não remover"><h1>Atenção antes de decidir pela não remoção</h1><p>Esta vítima tem:</p><div class="guia vm">'+ALM.split('; ').map(x=>'<p>'+esc(x)+'</p>').join('')+'</div><p>Este alerta fica registrado na ficha.</p><button type="button" class="btn pri" data-a="alrever">Rever a decisão</button><button type="button" class="btn perigo" data-a="alsim">Confirmar: sem remoção</button></div>';
   if(q==='salvar'){const n=passos().filter(y=>y.k!=='fim'&&!ok(y)).length;f.innerHTML='<div role="dialog" aria-label="Salvar com itens sem resposta"><h1>Salvar com '+n+(n>1?' itens':' item')+' sem resposta?</h1><p>'+(n>1?'Eles vão':'Ele vai')+' como "pulado" e '+(n>1?'poderão ser completados':'poderá ser completado')+' no site.</p><button type="button" class="btn secu" data-a="fecha">Voltar e completar</button><button type="button" class="btn pri" data-a="salvasim">Salvar assim mesmo</button></div>'}
   if(q==='recusa')f.innerHTML='<div role="dialog" aria-label="Termo de recusa"><h1>Abrir o termo de recusa?</h1><p>A ficha de atendimento sai da tela e só o termo de recusa será preenchido. Dá para voltar.</p><button type="button" class="btn perigo" data-a="recusasim">Abrir o termo</button>'+x+'</div>';
   $('#folha')?.remove();$('#fone').append(f);f.querySelector('button:not(:disabled)').focus();pintaRec();if(q==='cam')abreCam()}
@@ -559,8 +583,9 @@ const fecha=()=>{paraCam();folha='';$('#folha')?.remove()};
 const A={async cancelales(){await recFim();if(!LD)return;if(!E.les.some(l=>l.u===LD.u))tiraLes(LD.u);LD=null;fecha();desenha()},
   async salvales(){await recFim();if(!LD)return;if(!LD.tx.trim()&&!audL(LD.u).length){$('#ler').hidden=false;return}LD.tx=LD.tx.trim();const n=E.les.findIndex(l=>l.u===LD.u);n<0?E.les.push(LD):E.les[n]=LD;audL(LD.u).forEach(g=>g.q=DC[LD.tp]+' · '+LD.reg);delete E.R.reav;delete E.P.dcap;LD=null;fecha();desenha()},
   inicio(){if(E.tela==='abre')VOLTA='fila';sair()},comeca(){E=novo();E.app=VERSAO_APP;E.id_app='F-'+uid();E.contrato=S.contrato||((CFG&&CFG.contratos[0])||{}).id||'';E.ini=Date.now();E.tela='ficha';E.H[0]=hm();E.R.data='2027-12-30';desenha(1)},volta(){vai(-1)},
-  pula(){E.P[E.id]=1;vai(1)},prox(){const p=passos().find(x=>x.id===E.id);if(p.k==='aviso')E.R[p.id]='Lido';if(!ok(p)){aviso=p.falta||(p.k==='op'&&r(p.id)&&descreve(p)===1?'Escreva ou grave a descrição.':'Responda este item ou toque em Pular.');desenha(1);return}delete E.P[p.id];vai(1)},ciente(){E.R[E.id]='Lido';vai(1)},choqok(){E.R.choqok=1;vai(1)},
-  recusa(){abre('recusa')},recusasim(){fecha();E.recusa=1;E.id='recusa';desenha(1)},desrecusa(){E.recusa=0;E.id='faixa';desenha(1)},fecha,
+  pula(){E.P[E.id]=1;vai(1)},prox(){const p=passos().find(x=>x.id===E.id);if(p.k==='aviso')E.R[p.id]='Lido';if(p.id==='remocao'&&alertaPend()){ALM=alertaPend();abre('alerta');return}if(!ok(p)){aviso=p.falta||(p.k==='op'&&r(p.id)&&descreve(p)===1?'Escreva ou grave a descrição.':'Responda este item ou toque em Pular.');desenha(1);return}delete E.P[p.id];vai(1)},ciente(){E.R[E.id]='Lido';vai(1)},choqok(){E.R.choqok=1;vai(1)},
+  recusa(){abre('recusa')},recusasim(){fecha();E.recusa=1;E.id='recusa';desenha(1)},async recusarem(){await recFim();E.recusa=2;E.id='recusa';desenha(1)},desrecusa(){const d=E.recusa===2;E.recusa=0;E.id=d?'remocao':'faixa';desenha(1)},
+  alrever(){regAlerta(ALM,'voltou para rever');ALM='';fecha();if(E.id!=='remocao')E.id='remocao';if(r('remocao')==='Não')delete E.R.remocao;desenha(1)},alsim(){regAlerta(ALM,'confirmou sem remoção');E.R.remciente=ALM;ALM='';fecha();escolhe('remocao','Não',1)},fecha,
   reass(){const p=passos().find(x=>x.id===E.id),q=E.ass[p.pre];if(q){apagaArq(q.a);if(q.r)apagaArq(q.r)}delete E.ass[p.pre];desenha()},
   limpa(){if(CV)CV.limpa()},semfoto(){SF=!SF;pintaSF()},vira(){LADO=LADO==='user'?'environment':'user';abreCam()},bate(){bate()},
   async valida(){const p=passos().find(x=>x.id===E.id),m=x=>{const a=$('#aerr');a.textContent=x;a.hidden=false};
@@ -587,10 +612,10 @@ R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const m
   if(d.bx){E.R.bomb.splice(d.bx,1);desenha();return}
   if(d.mais){E.R[d.mais]=(r(d.mais)||1)+1;desenha()}});
 function marca(k0,v0){const p=passos().find(x=>x.id===E.id);E.R[k0]=v0;delete E.P[E.id];desenha();semDescricao(p);
-    if((v0==='Sem prescrição'||k0==='reav'||(p.k==='op'&&(k0===p.id||k0==='pexpr')))&&ok(passos().find(x=>x.id===E.id))&&!(p.ext&&p.ext[v0])&&!(k0===p.id&&p.ext2&&p.ext2[v0])){const id=E.id;setTimeout(()=>{if(E.id===id&&E.tela==='ficha'&&!folha)vai(1)},260)}
+    if(k0!=='remocao'&&(v0==='Sem prescrição'||k0==='reav'||(p.k==='op'&&(k0===p.id||k0==='pexpr')))&&ok(passos().find(x=>x.id===E.id))&&!(p.ext&&p.ext[v0])&&!(k0===p.id&&p.ext2&&p.ext2[v0])){const id=E.id;setTimeout(()=>{if(E.id===id&&E.tela==='ficha'&&!folha)vai(1)},260)}
     else{const f=$('#corpo textarea,#corpo input:not([type=checkbox])');if(f&&p.k==='op')f.scrollIntoView({block:'center'})}}
 const mexeu=e=>{const x=e.target,d=x.dataset;if(d.bb){const B=r('bomb')||[''];B[d.bb]=x.value;E.R.bomb=B;desenha();return}if(d.qq){const Q=r('equip')?.length?r('equip'):[''];Q[d.qq]=x.value;E.R.equip=Q;if(!Q.includes('Outros'))delete E.R.equipout;delete E.P[E.id];desenha();semDescricao(passos().find(y=>y.id===E.id));if(x.value==='Outros')$('#c_equipout')?.focus();return}if(LD&&x.id==='ltx'){LD.tx=x.value;return}if(LD&&x.id==='ltp'){if(LD.tp!==x.value){LD.tp=x.value;abre('les');$('#ltx')?.focus({preventScroll:true})}return}if(d.num&&/\D/.test(x.value))x.value=x.value.replace(/\D/g,'');if(x.id==='pin'){PIN=x.value;return}if(x.id==='decl'){DECL=x.checked;return}if(d.k){E.R[d.k]=x.value;if(d.k==='edmat'){const f=quemE('edmat');$('#ednome').textContent=f?f.nome:x.value.length===6?'Matrícula não encontrada neste contrato.':'';return}const m=/^tr(\d+)_fc$/.exec(d.k);if(m&&x.value&&!t('tr'+m[1]+'_h')){E.R['tr'+m[1]+'_h']=hm();$('#c_tr'+m[1]+'_h').value=hm()}
-    const p=passos().find(y=>y.id===E.id);if(d.re||x.tagName==='SELECT'&&['vtipo','despsel'].includes(d.k)){desenha();return}if(p){pe(p);vivos(p)}guarda()}
+    const p=passos().find(y=>y.id===E.id);if(d.re||x.tagName==='SELECT'&&['vtipo','despsel','recquem'].includes(d.k)){desenha();return}if(p){pe(p);vivos(p)}guarda()}
   if(d.h!=null){E.H[d.h]=x.value;guarda();if(E.tela==='ficha')pe(passos().find(y=>y.id===E.id))}};
 R.addEventListener('input',mexeu);R.addEventListener('change',e=>{if(e.target.id==='c_pas'||e.target.id==='c_fr'){if(E.id==='rts')desenha()}});
 R.addEventListener('keydown',e=>{if(e.key==='Escape'&&folha)folha==='les'?A.cancelales():fecha();const g=e.target.closest&&e.target.closest('path[data-reg]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tocou(g.closest('svg'),{},g)}});
@@ -722,7 +747,7 @@ const HCH=['acionamento','chegada_local','saida_local','chegada_hospital','retor
 function montaDados(f){const L=passos().filter(p=>p.k!=='fim'),M=mantidos(),ids=new Set(L.concat(M).map(p=>p.id)),C={},tem=ids.has('dcap'),les=tem?E.les:[];
   const poe=k=>{const v=r(k);if(Array.isArray(v)?v.filter(Boolean).length:v!=null&&String(v).trim()!=='')C[k]=Array.isArray(v)?v.filter(Boolean):typeof v==='string'?v.trim():v},n=k=>{const v=num(k);if(v!=null&&!isNaN(v))C[k]=v};
   M.concat(L).forEach(p=>{const k=p.k,v=r(p.id),e=p.ext&&p.ext[v],e2=p.ext2&&p.ext2[v];
-    if(k==='op'){poe(p.id);if(e)poe(e[0]);if(e2)poe(e2[0])}else if(k==='txt'||k==='aviso')poe(p.id);else if(k==='conta')n(p.id);
+    if(k==='op'){poe(p.id);if(p.id==='remocao')poe('remalerta');if(e)poe(e[0]);if(e2)poe(e2[0])}else if(k==='txt'||k==='aviso')poe(p.id);else if(k==='conta')n(p.id);
     else if(k==='choques'){if(r('choqok')){C.choq=num('choq')||0;C.nchoq=num('nchoq')||0;poe('choqh');poe('nchoqh')}}
     else if(k==='multi'){poe('equip');if((r('equip')||[]).includes('Outros'))poe('equipout')}
     else if(k==='sv')['pas','pad','fr','fc'].forEach(n);
@@ -730,16 +755,18 @@ function montaDados(f){const L=passos().filter(p=>p.k!=='fim'),M=mantidos(),ids=
     else if(k==='pm'){poe('pmsel');if(r('pmsel')==='Com prescrição'){C.pm=[];for(let i=0;i<(r('pmn')||1);i++){const m={med:t('pm'+i+'_med'),dose:t('pm'+i+'_dose'),via:t('pm'+i+'_via')};if(m.med||m.dose||m.via)C.pm.push(m)}poe('obs_pm')}}
     else if(k==='dcap'){if(!les.length)poe('reav')}
     else if(k==='campos')p.cs.forEach(c=>poe(c[0]));else if(k==='dest'){const d='dest'+p.i;poe(d);if(t(d)==='Outros')poe(d+'o');poe(d+'f');poe(d+'e')}
-    else if(k==='recusa')['recnome','reccpf'].forEach(poe);else if(k==='ass')(p.cs||[]).forEach(c=>poe(c[0]));else if(k==='hor')n('ambkm')});
+    else if(k==='recusa'){['recquem','recnome','reccpf'].forEach(poe);if(r('recquem')==='Responsável')poe('recvit');if(E.recusa===2){C.recusa_em='remocao';poe('remalerta')}}else if(k==='ass')(p.cs||[]).forEach(c=>poe(c[0]));else if(k==='hor'&&!semRem())n('ambkm')});
   const tr=[];if(ids.has('tr'))for(let i=0;i<(r('trn')||1);i++){const m={hora:t('tr'+i+'_h')};['fc','pas','pad','fr','sat'].forEach(x=>{const v=num('tr'+i+'_'+x);if(v!=null)m[x]=v});if(r('tr'+i+'_avpu'))m.avpu=r('tr'+i+'_avpu');if(Object.keys(m).length>1)tr.push(m)}
   const so=soltos(),nl=u=>les.findIndex(l=>l.u===u)+1,arq=[],hh={};
   E.grav.filter(g=>!so.grav.includes(g)).forEach(g=>arq.push({id_app:g.a,tipo:'audio',ref:g.geral?'geral':g.les?'lesao:'+nl(g.les):g.id,hora:g.h,duracao_s:g.s}));
   E.fotos.forEach(x=>arq.push({id_app:x.a,tipo:'foto',ref:ids.has(x.id)?x.id:'geral',hora:x.h}));
   const as={};Object.entries(E.ass).filter(([k])=>!so.ass.includes(k)).forEach(([k,q])=>{arq.push({id_app:q.a,tipo:'assinatura',ref:'assin:'+k,hora:q.hs});if(q.r)arq.push({id_app:q.r,tipo:'rosto',ref:'assin:'+k,hora:q.hs});
     as[k]={hora:q.hs,sem_foto:!q.r,local:q.g?{lat:q.g.lat,lon:q.g.lon,precisao_m:q.g.prec}:null};if(!q.g)as[k].local_motivo='Não foi possível coletar: '+(q.gm||'sem resposta do celular')});
-  HCH.forEach((x,i)=>{if(E.H[i])hh[x]=E.H[i]});
+  /* o profissional que assinou é quem salvou a ficha pela primeira vez; se outra pessoa corrigir depois, não muda */
+  if(as.np){E.ass.np.mat||=String(f.matricula);E.ass.np.nome||=f.nome;as.np.matricula=E.ass.np.mat;as.np.nome=E.ass.np.nome}
+  HCH.forEach((x,i)=>{if(E.H[i]&&HI().includes(i))hh[x]=E.H[i]});
   const pr=E.recusa?'':({'5.1':'5.1 · Parada cardiorrespiratória','5.2':'5.2 · Emergência clínica','5.3':'5.3 · Trauma'})[prior()]||'';if(pr)C.prior=pr;
-  return {id_app:E.id_app,registrado_matricula:String(f.matricula),registrado_em:new Date().toISOString(),versao_app:VERSAO_APP,contrato:E.contrato,tipo:'Emergência médica',vitima:E.recusa?t('recnome'):t('vnome'),tipo_vitima:E.recusa?'':r('vtipo')||'',
+  return {id_app:E.id_app,registrado_matricula:String(f.matricula),registrado_em:new Date().toISOString(),versao_app:VERSAO_APP,contrato:E.contrato,tipo:'Emergência médica',vitima:E.recusa?(r('recquem')==='Responsável'?t('recvit'):t('recnome')):t('vnome'),tipo_vitima:E.recusa?'':r('vtipo')||'',
     prioridade:pr,classe:E.recusa?'Recusa':pr.startsWith('5.3')?'Trauma':pr?'Clínica':'',recusa:!!E.recusa,
     comum:{data:t('data'),hora:E.H[0]||'',forma:r('forma')||'',quem:t('quem'),ref:[t('ref1'),t('ref2'),t('ref3')],bombeiros:(r('bomb')||[]).filter(Boolean),cod_despacho:r('despsel')==='Sim'?t('desp'):''},
     campos:C,lesoes:les.map((l,i)=>({n:i+1,tipo:l.tp,parte:l.reg,vista:l.v==='F'?'frente':'costas',x:+(l.x/358).toFixed(4),y:+(l.y/794).toFixed(4),descricao:l.tx||''})),transporte:tr,horarios:hh,pulados:L.filter(p=>!ok(p)).map(p=>p.id),mantidos:M.map(p=>({id:p.id,secao:p.n,pergunta:p.q})),assinaturas:as,arquivos:arq}}
@@ -747,6 +774,7 @@ let FS=null;
 const erroFim=x=>{const e=$('#ferro');if(e){e.textContent=x;e.hidden=false;e.scrollIntoView({block:'center'})}else recado(x,6000)};
 async function salvaFicha(){if(SALV)return;await recFim();if(E.id!=='fim')return;const e=$('#ferro');if(e)e.hidden=true;
   if(!t('data')||!E.H[0]){E.rev=1;E.id='aci';aviso='Preencha a data e a hora do acionamento. Sem elas a ficha não pode ser salva.';desenha(1);return}
+  if(!E.recusa&&passos().some(p=>p.id==='remocao')&&alertaPend()){E.rev=1;E.id='remocao';desenha(1);ALM=alertaPend();abre('alerta');return}
   if(!quemE('regmat')){erroFim('Digite a sua matrícula de 6 números.');return}if(PIN.length!==6){erroFim('Digite a sua senha de 6 números.');return}if(!DECL){erroFim('Marque a declaração para salvar.');return}
   try{FS=await confereSenha('regmat',PIN,()=>{PIN='';$('#pin').value=''})}catch(x){erroFim(x&&x.txt||'Não foi possível conferir a senha. Tente de novo.');return}
   if(passos().some(p=>p.k!=='fim'&&!ok(p)))abre('salvar');else gravaFicha()}
